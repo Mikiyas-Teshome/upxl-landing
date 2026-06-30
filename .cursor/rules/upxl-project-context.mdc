@@ -1,0 +1,54 @@
+---
+description: UPXL product context, messaging, and landing page scope
+alwaysApply: true
+---
+
+# UPXL Landing Page — Project Context
+
+## What UPXL Is
+
+**UPXL** = "The Upwork Operating System" — a SaaS for serious Upwork freelancers and agencies.
+
+Unified workflow: profile optimization → client vetting → AI proposals (RAG, user's voice) → CRM pipeline → chat assist → analytics. Chrome extension syncs Upwork data automatically.
+
+## Core Value Props (use in copy)
+
+- **Stop guessing, start winning** — precision over volume on Upwork
+- **Client Vetting Score** — instant GO / REVIEW / SKIP before spending connects ($0.15 each)
+- **AI proposals in your voice** — RAG on past winners, not generic ChatGPT
+- **Full CRM** — Kanban from submitted → won; nothing lost in inbox
+- **Chat Assist** — bid + proposal context when clients reply
+- **Connects ROI** — track spend vs revenue
+
+## Verified Stats (2026 — use exactly)
+
+| Stat | Value |
+|------|-------|
+| Avg win rate | 8% |
+| Proposals per contract | 12:1 |
+| Work sample reply lift | +35% |
+| Clients prefer niche experts | 68% |
+| Connect cost | $0.15 |
+| Min client hire rate threshold | 40% |
+
+## 9 Feature Modules
+
+Smart Job Feed · Client Vetting Score · AI Proposal Writer · CRM Pipeline · Profile Optimizer · Chat Assist · Connects Manager · Analytics Dashboard · Proposals Page Sync
+
+## Canonical References
+
+- Design + copy: `docs/UPXL_Landing.html`
+- Product depth: `docs/UPXL_Developer_Guide.md`
+- Domain rules: `docs/upwork_bidder_knowledge_base.md`
+- Design skill: `.cursor/skills/upxl-landing-design/SKILL.md`
+
+## This Repo Scope
+
+**Marketing landing page only** — Next.js 16 App Router, React 19, Tailwind CSS 4, Framer Motion. Waitlist CTA, not full app. Match award-level polish from `UPXL_Landing.html`.
+
+## Messaging Rules
+
+- Lead with **client outcomes**, not feature lists
+- Tone: confident, data-grounded, anti-generic-AI-proposal
+- Tagline variants: "Stop guessing. Start winning on Upwork." / "Your Upwork system starts here."
+- Beta offer: free during beta, first 500 get 6 months free at launch

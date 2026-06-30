@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPXL — The Upwork Operating System</title>
+<meta name="description" content="Stop guessing. Start winning on Upwork. UPXL vets clients, writes AI proposals, and tracks every deal — automatically.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ──────────────────────────────────────────────────── */
+:root {
+  --bg:              #07090F;
+  --surface:         #0C0F1A;
+  --surface-raised:  #121828;
+  --surface-overlay: #1A2235;
+  --primary:         #15803D;
+  --primary-hover:   #16a34a;
+  --primary-glow:    rgba(21,128,61,0.18);
+  --primary-muted:   rgba(21,128,61,0.14);
+  --primary-subtle:  rgba(21,128,61,0.07);
+  --tp:  #E8EDF8;
+  --ts:  #9AA3BA;
+  --tm:  #5A6680;
+  --b:   #1C2438;
+  --bs:  #242E45;
+  --go:  #15803D;
+  --rv:  #FFB800;
+  --sk:  #FF4455;
+  --inf: #3D9EFF;
+  --mo:  #9B6DFF;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--tp);
+  font-family:'Outfit',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  cursor:none;
+}
+
+/* ── CUSTOM CURSOR ───────────────────────────────────────────── */
+#cursor-dot{
+  position:fixed;width:8px;height:8px;
+  background:var(--primary);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .15s,height .15s,background .15s;
+  mix-blend-mode:screen;
+}
+#cursor-ring{
+  position:fixed;width:32px;height:32px;
+  border:1.5px solid rgba(21,128,61,0.6);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform .1s ease,width .3s,height .3s,border-color .3s;
+}
+body.hovering #cursor-dot{width:12px;height:12px}
+body.hovering #cursor-ring{width:48px;height:48px;border-color:rgba(21,128,61,0.9)}
+
+/* ── SCROLL PROGRESS ─────────────────────────────────────────── */
+#scroll-prog{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--primary);z-index:200;
+  width:0%;transition:width .05s linear;
+  box-shadow:0 0 12px rgba(21,128,61,0.8);
+}
+
+/* ── NOISE OVERLAY ───────────────────────────────────────────── */
+#noise{
+  position:fixed;inset:0;pointer-events:none;z-index:1;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size:256px 256px;
+}
+
+/* ── NAV ─────────────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;height:64px;
+  background:rgba(7,9,15,.85);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--b);z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 80px;
+  transition:border-color .3s;
+}
+nav.scrolled{border-color:rgba(21,128,61,.2)}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:22px;
+  letter-spacing:-.03em;text-decoration:none;
+}
+.nav-logo .up{color:var(--primary)}
+.nav-logo .xl{color:var(--tp)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.10em;text-transform:uppercase;
+  color:var(--tm);text-decoration:none;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--primary);
+  transform:scaleX(0);transform-origin:left;transition:transform .25s;
+}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* ── BUTTONS ─────────────────────────────────────────────────── */
+.btn{
+  font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;
+  border:none;border-radius:6px;cursor:none;
+  transition:background .2s,transform .1s,box-shadow .2s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.12),transparent 60%);
+  opacity:0;transition:opacity .3s;
+}
+.btn:hover::after{opacity:1}
+.btn-primary{
+  background:var(--primary);color:#fff;
+  padding:11px 22px;
+  box-shadow:0 0 0 rgba(21,128,61,0);
+}
+.btn-primary:hover{
+  background:var(--primary-hover);
+  box-shadow:0 0 32px rgba(21,128,61,.45);
+}
+.btn-ghost{
+  background:transparent;color:var(--ts);
+  border:1px solid var(--b);padding:10px 22px;
+}
+.btn-ghost:hover{border-color:var(--bs);color:var(--tp)}
+
+/* ── HERO ────────────────────────────────────────────────────── */
+.hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;
+  padding:120px 80px 80px;
+  position:relative;overflow:hidden;
+  max-width:1440px;margin:0 auto;
+}
+
+/* animated grid */
+.hero-grid{
+  position:fixed;inset:0;z-index:0;
+  background-image:
+    linear-gradient(var(--b) 1px,transparent 1px),
+    linear-gradient(90deg,var(--b) 1px,transparent 1px);
+  background-size:64px 64px;
+  opacity:.28;
+  mask-image:radial-gradient(ellipse 85% 85% at 50% 40%,black,transparent);
+  -webkit-mask-image:radial-gradient(ellipse 85% 85% at 50% 40%,black,transparent);
+  pointer-events:none;
+}
+
+/* orbs */
+.orb{
+  position:absolute;border-radius:50%;
+  pointer-events:none;will-change:transform;
+}
+.orb-1{
+  width:600px;height:600px;top:-120px;left:-150px;
+  background:radial-gradient(circle,rgba(21,128,61,.09) 0%,transparent 70%);
+  animation:drift1 18s ease-in-out infinite;
+}
+.orb-2{
+  width:500px;height:500px;bottom:-100px;right:-100px;
+  background:radial-gradient(circle,rgba(61,158,255,.07) 0%,transparent 70%);
+  animation:drift2 22s ease-in-out infinite;
+}
+.orb-3{
+  width:300px;height:300px;top:40%;right:35%;
+  background:radial-gradient(circle,rgba(155,109,255,.05) 0%,transparent 70%);
+  animation:drift3 28s ease-in-out infinite;
+}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,-40px)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}33%{transform:translate(20px,-20px)}66%{transform:translate(-20px,20px)}}
+
+.hero-left{position:relative;z-index:2}
+.hero-right{position:relative;z-index:2}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.11em;text-transform:uppercase;
+  color:var(--primary);margin-bottom:28px;
+}
+.eyebrow::before{
+  content:'';display:block;width:24px;height:1px;
+  background:var(--primary);
+}
+
+.hero-h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(38px,4.5vw,64px);
+  line-height:1.03;letter-spacing:-.035em;
+  color:var(--tp);margin-bottom:24px;
+}
+.hero-h1 em{font-style:normal;color:var(--primary)}
+
+/* word cycle */
+.cycle-wrap{
+  display:inline-block;
+  height:1.05em;overflow:hidden;vertical-align:top;
+}
+.cycle-word{
+  display:block;color:var(--primary);
+  animation:cycle 9s infinite;
+  line-height:1.05;
+}
+@keyframes cycle{
+  0%,28%{transform:translateY(0);opacity:1}
+  33%{transform:translateY(-100%);opacity:0}
+  34%{transform:translateY(100%);opacity:0}
+  38%,62%{transform:translateY(0);opacity:1}
+  67%{transform:translateY(-100%);opacity:0}
+  68%{transform:translateY(100%);opacity:0}
+  72%,97%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-100%);opacity:0}
+}
+
+.hero-sub{
+  font-size:17px;color:var(--ts);line-height:1.7;
+  margin-bottom:40px;max-width:480px;
+}
+
+.hero-form-row{
+  display:flex;gap:10px;margin-bottom:16px;
+  max-width:460px;
+}
+.email-input{
+  flex:1;background:var(--surface);
+  border:1px solid var(--bs);border-radius:6px;
+  padding:12px 16px;color:var(--tp);
+  font-family:'Outfit',sans-serif;font-size:15px;
+  outline:none;transition:border-color .2s,box-shadow .2s;
+  cursor:none;
+}
+.email-input:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(21,128,61,.12);
+}
+.email-input::placeholder{color:var(--tm)}
+
+.form-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--tm);letter-spacing:.04em;
+}
+.form-meta strong{color:var(--primary);font-weight:500}
+
+/* floating badges */
+.float-badges{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-top:28px;
+}
+.fbadge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--surface);border:1px solid var(--b);
+  border-radius:100px;padding:6px 12px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--ts);letter-spacing:.04em;
+  animation:float var(--fd,4s) ease-in-out infinite;
+  animation-delay:var(--fdelay,0s);
+}
+.fbadge .dot{width:5px;height:5px;border-radius:50%}
+.dot-go{background:var(--go)}
+.dot-rv{background:var(--rv)}
+.dot-info{background:var(--inf)}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+
+/* success banner */
+.success-banner{
+  display:none;align-items:center;gap:10px;
+  background:rgba(21,128,61,.10);
+  border:1px solid rgba(21,128,61,.28);
+  border-radius:8px;padding:14px 20px;
+  font-family:'JetBrains Mono',monospace;font-size:13px;
+  color:var(--go);margin-bottom:12px;
+  animation:fadeUp .4s ease;
+}
+.success-banner.show{display:flex}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── TERMINAL ────────────────────────────────────────────────── */
+.terminal-wrap{
+  position:relative;
+}
+.terminal-wrap::before{
+  content:'';position:absolute;inset:-1px;
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(21,128,61,.3),rgba(61,158,255,.12),transparent 60%);
+  z-index:-1;filter:blur(8px);
+}
+.terminal{
+  background:var(--surface);
+  border:1px solid rgba(21,128,61,.2);
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.5),0 0 0 1px var(--b);
+}
+.t-bar{
+  background:var(--surface-raised);
+  padding:12px 16px;
+  display:flex;align-items:center;gap:7px;
+  border-bottom:1px solid var(--b);
+}
+.tdot{width:10px;height:10px;border-radius:50%}
+.tdot.r{background:#FF4455}.tdot.y{background:#FFB800}.tdot.g{background:#15803D}
+.t-title{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--tm);margin-left:8px;
+}
+.t-body{
+  padding:20px;
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  line-height:1.9;min-height:280px;
+}
+.t-line{display:flex;gap:8px}
+.tp{color:var(--primary)}
+.tc{color:var(--tp)}
+.to{color:var(--tm);padding-left:4px}
+.tgo{color:var(--go)}
+.trv{color:var(--rv)}
+.tsk{color:var(--sk)}
+.tbl{color:var(--inf)}
+.tmo{color:var(--mo)}
+.t-divider{
+  border:none;border-top:1px solid var(--b);
+  margin:10px 0;
+}
+.t-cursor{
+  display:inline-block;width:7px;height:13px;
+  background:var(--primary);vertical-align:middle;
+  animation:blink 1s step-end infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* score bar inside terminal */
+.score-bar{
+  display:flex;align-items:center;gap:8px;
+  margin:4px 0 4px 4px;
+}
+.score-bar-track{
+  flex:1;height:3px;background:var(--b);border-radius:2px;overflow:hidden;
+}
+.score-bar-fill{
+  height:100%;border-radius:2px;
+  background:var(--go);width:0%;
+  transition:width 1.2s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── STATS BAR ───────────────────────────────────────────────── */
+.stats-bar{
+  background:var(--surface);
+  border-top:1px solid var(--b);border-bottom:1px solid var(--b);
+  padding:32px 80px;
+  display:flex;justify-content:center;gap:0;
+  flex-wrap:wrap;position:relative;z-index:2;
+}
+.stat-item{
+  text-align:center;padding:0 60px;
+  position:relative;
+}
+.stat-item+.stat-item::before{
+  content:'';position:absolute;left:0;top:10%;bottom:10%;
+  width:1px;background:var(--b);
+}
+.stat-val{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:38px;color:var(--primary);
+  letter-spacing:-.03em;line-height:1;
+  display:block;
+  transition:text-shadow .4s;
+}
+.stat-val.glow{
+  text-shadow:0 0 30px rgba(21,128,61,.6);
+}
+.stat-lbl{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:.09em;text-transform:uppercase;
+  color:var(--tm);margin-top:7px;display:block;
+}
+
+/* ── SECTION COMMONS ─────────────────────────────────────────── */
+.section{
+  padding:120px 80px;
+  position:relative;z-index:2;
+}
+.section-inner{max-width:1280px;margin:0 auto}
+
+.tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.10em;text-transform:uppercase;
+  color:var(--primary);margin-bottom:20px;
+}
+.tag::before{
+  content:'';display:block;
+  width:24px;height:1px;background:var(--primary);
+}
+
+.section-h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(28px,3.8vw,50px);
+  letter-spacing:-.028em;line-height:1.08;
+  margin-bottom:18px;
+}
+.section-h2 em{font-style:normal;color:var(--primary)}
+.section-body{
+  color:var(--ts);font-size:16px;line-height:1.75;
+}
+
+/* reveal */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.1s}
+.delay-2{transition-delay:.2s}
+.delay-3{transition-delay:.3s}
+.delay-4{transition-delay:.4s}
+.delay-5{transition-delay:.5s}
+.delay-6{transition-delay:.6s}
+
+/* ── PROBLEM SECTION ─────────────────────────────────────────── */
+.problem-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:start;
+}
+.pain-list{list-style:none;margin-top:32px;display:flex;flex-direction:column;gap:10px}
+.pain-item{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--surface);border:1px solid var(--b);
+  border-radius:8px;padding:13px 16px;
+  font-size:14px;color:var(--ts);
+  transition:border-color .25s,transform .25s;
+  cursor:default;
+}
+.pain-item:hover{border-color:rgba(255,68,85,.3);transform:translateX(4px)}
+.pain-x{color:var(--sk);flex-shrink:0;font-size:15px;margin-top:1px}
+
+/* "after" comparison card */
+.after-card{
+  background:var(--surface);
+  border:1px solid rgba(21,128,61,.25);
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 0 60px rgba(21,128,61,.06);
+}
+.after-header{
+  background:rgba(21,128,61,.07);
+  padding:14px 20px;border-bottom:1px solid rgba(21,128,61,.15);
+  display:flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--primary);
+}
+.after-body{padding:20px;display:flex;flex-direction:column;gap:12px}
+.metric-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;background:var(--bg);
+  border:1px solid var(--b);border-radius:6px;
+}
+.metric-label{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--tm);text-transform:uppercase;letter-spacing:.07em;
+}
+.metric-val{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:18px;
+  color:var(--primary);
+}
+.metric-delta{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  background:var(--primary-muted);color:var(--primary);
+  padding:2px 7px;border-radius:4px;
+}
+
+/* ── FEATURES ────────────────────────────────────────────────── */
+.features-bg{
+  background:var(--surface);
+  border-top:1px solid var(--b);border-bottom:1px solid var(--b);
+  padding:120px 80px;position:relative;z-index:2;
+  overflow:hidden;
+}
+.features-bg::before{
+  content:'';position:absolute;
+  top:-200px;right:-200px;width:600px;height:600px;
+  background:radial-gradient(circle,rgba(21,128,61,.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.features-inner{max-width:1280px;margin:0 auto}
+
+.section-center{text-align:center;margin-bottom:64px}
+.section-center .tag{justify-content:center}
+.section-center .section-h2{margin-bottom:16px}
+.section-center p{
+  font-size:16px;color:var(--ts);
+  max-width:520px;margin:0 auto;line-height:1.65;
+}
+
+.mods-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.mod-card{
+  background:var(--bg);
+  border:1px solid var(--b);
+  border-radius:10px;padding:26px;
+  transition:border-color .3s,background .3s,box-shadow .3s;
+  cursor:default;
+  will-change:transform;
+  transform-style:preserve-3d;
+}
+.mod-card:hover{
+  border-color:rgba(21,128,61,.4);
+  background:rgba(21,128,61,.025);
+  box-shadow:0 0 40px rgba(21,128,61,.08),inset 0 1px 0 rgba(21,128,61,.12);
+}
+.mod-icon{
+  width:44px;height:44px;
+  background:var(--primary-muted);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:18px;
+  transition:transform .3s,box-shadow .3s;
+}
+.mod-card:hover .mod-icon{
+  transform:scale(1.08);
+  box-shadow:0 0 20px rgba(21,128,61,.3);
+}
+.mod-name{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:16px;margin-bottom:9px;
+}
+.mod-desc{font-size:13px;color:var(--ts);line-height:1.65}
+.mod-badge{
+  display:inline-block;margin-top:14px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:.07em;text-transform:uppercase;
+  padding:3px 8px;border-radius:4px;
+}
+.b-ai{background:rgba(155,109,255,.12);color:var(--mo)}
+.b-core{background:var(--primary-muted);color:var(--primary)}
+
+/* ── HOW IT WORKS ────────────────────────────────────────────── */
+.timeline{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;margin-top:72px;position:relative;
+}
+.timeline::before{
+  content:'';position:absolute;
+  top:28px;left:calc(1/6*100%);right:calc(1/6*100%);
+  height:1px;
+  background:linear-gradient(90deg,var(--primary),rgba(61,158,255,.5),var(--primary));
+  opacity:.4;
+}
+.step-card{
+  text-align:center;padding:0 32px;
+  position:relative;
+}
+.step-num-wrap{
+  width:56px;height:56px;
+  border:1px solid var(--primary);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;
+  background:var(--surface);
+  position:relative;z-index:1;
+  box-shadow:0 0 0 8px var(--bg);
+}
+.step-num-inner{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:18px;color:var(--primary);
+}
+.step-title-t{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:18px;margin-bottom:12px;
+}
+.step-desc-t{
+  font-size:14px;color:var(--ts);line-height:1.7;
+}
+
+/* ── TESTIMONIALS ────────────────────────────────────────────── */
+.testimonials-section{
+  background:var(--surface);
+  border-top:1px solid var(--b);border-bottom:1px solid var(--b);
+  padding:80px 0;overflow:hidden;
+  position:relative;z-index:2;
+}
+.testi-label{
+  text-align:center;margin-bottom:40px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.10em;text-transform:uppercase;color:var(--primary);
+}
+.testi-track-wrap{
+  overflow:hidden;position:relative;
+}
+.testi-track-wrap::before,
+.testi-track-wrap::after{
+  content:'';position:absolute;top:0;bottom:0;width:100px;z-index:10;
+}
+.testi-track-wrap::before{
+  left:0;
+  background:linear-gradient(90deg,var(--surface),transparent);
+}
+.testi-track-wrap::after{
+  right:0;
+  background:linear-gradient(-90deg,var(--surface),transparent);
+}
+.testi-track{
+  display:flex;gap:20px;
+  animation:marquee 32s linear infinite;
+  width:max-content;
+}
+.testi-track:hover{animation-play-state:paused}
+@keyframes marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.testi-card{
+  background:var(--bg);border:1px solid var(--b);
+  border-radius:10px;padding:24px;
+  width:320px;flex-shrink:0;
+  transition:border-color .25s;
+}
+.testi-card:hover{border-color:rgba(21,128,61,.3)}
+.testi-stars{color:var(--rv);font-size:13px;margin-bottom:12px;letter-spacing:2px}
+.testi-text{
+  font-size:13px;color:var(--ts);line-height:1.75;
+  margin-bottom:18px;font-style:italic;
+}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--primary-muted);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:13px;color:var(--primary);
+  flex-shrink:0;
+}
+.testi-name{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:13px;
+}
+.testi-role{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:var(--tm);letter-spacing:.05em;text-transform:uppercase;
+  margin-top:1px;
+}
+
+/* ── SCORE RING DEMO ─────────────────────────────────────────── */
+.ring-section{
+  padding:100px 80px;
+  position:relative;z-index:2;
+}
+.ring-inner{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+}
+.ring-demo{
+  display:flex;flex-direction:column;
+  align-items:center;gap:32px;
+}
+.ring-svg-wrap{position:relative;width:200px;height:200px}
+.ring-svg{transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:var(--b);stroke-width:10}
+.ring-progress{
+  fill:none;stroke:var(--primary);stroke-width:10;
+  stroke-linecap:round;
+  stroke-dasharray:565.5;
+  stroke-dashoffset:565.5;
+  transition:stroke-dashoffset 2s cubic-bezier(.4,0,.2,1),stroke .5s;
+  filter:drop-shadow(0 0 8px rgba(21,128,61,.6));
+}
+.ring-center{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.ring-score{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:42px;color:var(--primary);letter-spacing:-.04em;
+  line-height:1;
+}
+.ring-label{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:.10em;text-transform:uppercase;
+  color:var(--tm);margin-top:4px;
+}
+.ring-decision{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--primary-muted);
+  border:1px solid rgba(21,128,61,.3);
+  border-radius:6px;padding:8px 16px;
+  font-family:'JetBrains Mono',monospace;font-size:13px;
+  color:var(--primary);font-weight:500;
+}
+.breakdown-list{
+  list-style:none;display:flex;flex-direction:column;gap:12px;
+}
+.breakdown-item{
+  display:flex;flex-direction:column;gap:5px;
+}
+.breakdown-label{
+  display:flex;justify-content:space-between;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.05em;
+}
+.breakdown-label span:first-child{color:var(--tm)}
+.breakdown-label span:last-child{color:var(--primary)}
+.breakdown-bar{height:3px;background:var(--b);border-radius:2px;overflow:hidden}
+.breakdown-fill{
+  height:100%;background:var(--primary);border-radius:2px;
+  width:0%;transition:width 1.5s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── FINAL CTA ───────────────────────────────────────────────── */
+.cta-section{
+  padding:140px 80px;text-align:center;
+  position:relative;z-index:2;overflow:hidden;
+}
+.cta-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--b) 1px,transparent 1px),
+    linear-gradient(90deg,var(--b) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.18;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,black,transparent);
+  -webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,black,transparent);
+}
+.cta-glow{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:800px;height:800px;
+  background:radial-gradient(circle,rgba(21,128,61,.09) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cta-inner{position:relative;z-index:1;max-width:600px;margin:0 auto}
+
+.live-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(21,128,61,.10);
+  border:1px solid rgba(21,128,61,.22);
+  border-radius:100px;padding:7px 18px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--primary);letter-spacing:.05em;margin-bottom:32px;
+}
+.live-dot{
+  width:6px;height:6px;background:var(--primary);border-radius:50%;
+  animation:livepulse 2s ease-in-out infinite;
+}
+@keyframes livepulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.4;transform:scale(.75)}
+}
+
+.cta-h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(34px,5.5vw,64px);
+  letter-spacing:-.035em;line-height:1.05;
+  margin-bottom:20px;
+}
+.cta-h2 em{font-style:normal;color:var(--primary)}
+
+.cta-sub{
+  font-size:17px;color:var(--ts);
+  line-height:1.65;margin-bottom:40px;
+}
+
+.offer-chips{
+  display:flex;justify-content:center;gap:10px;
+  flex-wrap:wrap;margin-bottom:40px;
+}
+.chip{
+  display:flex;align-items:center;gap:6px;
+  background:var(--surface);border:1px solid var(--b);
+  border-radius:100px;padding:7px 14px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--ts);letter-spacing:.04em;
+}
+.chip-green{width:5px;height:5px;border-radius:50%;background:var(--primary)}
+
+/* ── FOOTER ──────────────────────────────────────────────────── */
+footer{
+  padding:36px 80px;
+  border-top:1px solid var(--b);
+  display:flex;justify-content:space-between;align-items:center;
+  position:relative;z-index:2;
+}
+.footer-logo{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:20px;letter-spacing:-.025em;text-decoration:none;
+}
+.footer-logo .up{color:var(--primary)}
+.footer-logo .xl{color:var(--tp)}
+.footer-right{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--tm);letter-spacing:.04em;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────── */
+@media(max-width:1100px){
+  nav,footer{padding:0 32px}
+  footer{padding:28px 32px}
+  .hero,.section,.features-bg,.ring-section,.cta-section{padding-left:32px;padding-right:32px}
+  .stats-bar{padding:28px 32px}
+  .hero{grid-template-columns:1fr;padding-top:100px}
+  .hero-right{display:none}
+  .problem-grid,.ring-inner{grid-template-columns:1fr;gap:48px}
+  .mods-grid{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:1fr;gap:40px}
+  .timeline::before{display:none}
+  .testimonials-section{padding:60px 0}
+  footer{flex-direction:column;gap:12px;text-align:center}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .stats-bar{gap:0;flex-direction:column;gap:0}
+  .stat-item{padding:20px 0}
+  .stat-item+.stat-item::before{display:none}
+  .hero-form-row{flex-direction:column}
+  .mods-grid{grid-template-columns:1fr}
+  .offer-chips{flex-direction:column;align-items:center}
+}
+
+/* ── MAGNETIC EFFECT HELPER ──────────────────────────────────── */
+.magnetic{display:inline-block;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- Scroll progress -->
+<div id="scroll-prog"></div>
+
+<!-- Noise -->
+<div id="noise" aria-hidden="true"></div>
+
+<!-- Grid -->
+<div class="hero-grid" aria-hidden="true"></div>
+
+<!-- ── NAV ───────────────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><span class="up">UP</span><span class="xl">XL</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#waitlist">Early Access</a></li>
+  </ul>
+  <a href="#waitlist" class="btn btn-primary magnetic">Join Waitlist</a>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <!-- LEFT -->
+  <div class="hero-left">
+    <div class="eyebrow">— Upwork Operating System</div>
+    <h1 class="hero-h1">
+      Stop guessing.<br>
+      Start <span class="cycle-wrap"><span class="cycle-word" id="cycleword">winning</span></span><br>
+      on Upwork.
+    </h1>
+    <p class="hero-sub">
+      UPXL vets clients in seconds, writes proposals in your voice, and tracks every deal — so you bid less and close more.
+    </p>
+
+    <div class="hero-form-wrap">
+      <div class="success-banner" id="hero-success">
+        ✓ &nbsp;You're on the list — we'll email you when early access opens.
+      </div>
+      <form class="hero-form-row" id="hero-form" onsubmit="handleWaitlist(event,'hero-form','hero-success')">
+        <input type="email" class="email-input" placeholder="your@email.com" required />
+        <button type="submit" class="btn btn-primary magnetic" style="white-space:nowrap;padding:12px 24px;font-size:15px">
+          Get Early Access →
+        </button>
+      </form>
+      <p class="form-meta">Free during beta &nbsp;·&nbsp; <strong>127 freelancers</strong> already on the list</p>
+    </div>
+
+    <div class="float-badges">
+      <div class="fbadge" style="--fd:4.2s;--fdelay:0s">
+        <span class="dot dot-go"></span>GO Score: 92/100
+      </div>
+      <div class="fbadge" style="--fd:3.8s;--fdelay:.4s">
+        <span class="dot dot-rv"></span>Win Rate: +18%
+      </div>
+      <div class="fbadge" style="--fd:4.6s;--fdelay:.8s">
+        <span class="dot dot-info"></span>Connects saved: 47
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: animated terminal -->
+  <div class="hero-right">
+    <div class="terminal-wrap">
+      <div class="terminal">
+        <div class="t-bar">
+          <div class="tdot r"></div>
+          <div class="tdot y"></div>
+          <div class="tdot g"></div>
+          <div class="t-title">upxl — operating system</div>
+        </div>
+        <div class="t-body" id="terminal-output"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS BAR ──────────────────────────────────────────────── -->
+<div class="stats-bar" id="stats-bar">
+  <div class="stat-item reveal">
+    <span class="stat-val" data-target="8" data-suffix="%">0%</span>
+    <span class="stat-lbl">Average Upwork Win Rate</span>
+  </div>
+  <div class="stat-item reveal delay-1">
+    <span class="stat-val" data-target="12" data-suffix=":1">0:1</span>
+    <span class="stat-lbl">Proposals Per Contract</span>
+  </div>
+  <div class="stat-item reveal delay-2">
+    <span class="stat-val" data-target="35" data-prefix="+">+0%</span>
+    <span class="stat-lbl">Reply Lift with Work Sample</span>
+  </div>
+  <div class="stat-item reveal delay-3">
+    <span class="stat-val" data-target="68" data-suffix="%">0%</span>
+    <span class="stat-lbl">Clients Prefer Niche Experts</span>
+  </div>
+</div>
+
+<!-- ── PROBLEM ────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="section-inner">
+    <div class="problem-grid">
+      <div class="reveal">
+        <div class="tag">— The Problem</div>
+        <h2 class="section-h2">
+          Upwork rewards<br>
+          <em>systems,</em> not just skills.
+        </h2>
+        <p class="section-body">
+          The best developer on Upwork doesn't always win. The most strategic one does. Without a system, you're spending connects on clients who never hire and writing proposals that sound like everyone else's.
+        </p>
+        <ul class="pain-list">
+          <li class="pain-item"><span class="pain-x">✗</span><span>Wasting $0.90+ per proposal on clients who never hire anyone</span></li>
+          <li class="pain-item"><span class="pain-x">✗</span><span>No way to know if a client is worth bidding on before you apply</span></li>
+          <li class="pain-item"><span class="pain-x">✗</span><span>Writing proposals from scratch every time, hoping something lands</span></li>
+          <li class="pain-item"><span class="pain-x">✗</span><span>Losing track of active deals, interviews, and follow-ups in your inbox</span></li>
+          <li class="pain-item"><span class="pain-x">✗</span><span>Forgetting what you proposed when a client finally messages you back</span></li>
+        </ul>
+      </div>
+      <div class="reveal delay-2">
+        <div class="after-card">
+          <div class="after-header">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--primary);display:inline-block"></span>
+            UPXL — After 30 Days
+          </div>
+          <div class="after-body">
+            <div class="metric-row">
+              <div>
+                <div class="metric-label">Win Rate</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="metric-val">18%</div>
+                <div class="metric-delta">+10pts</div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div><div class="metric-label">Connect ROI</div></div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="metric-val">3.2×</div>
+                <div class="metric-delta">↑ 220%</div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div><div class="metric-label">Proposal Time</div></div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="metric-val">4 min</div>
+                <div class="metric-delta">was 45 min</div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div><div class="metric-label">Skipped Bad Clients</div></div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="metric-val">34</div>
+                <div class="metric-delta">$30.60 saved</div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div><div class="metric-label">Deals Tracked</div></div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="metric-val">100%</div>
+                <div class="metric-delta">zero lost</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ───────────────────────────────────────────────── -->
+<section class="features-bg" id="features">
+  <div class="features-inner">
+    <div class="section-center reveal">
+      <div class="tag">— The System</div>
+      <h2 class="section-h2">9 modules. One operating system.</h2>
+      <p>Every tool a serious Upwork freelancer needs — connected, intelligent, and working together.</p>
+    </div>
+    <div class="mods-grid">
+      <div class="mod-card reveal delay-1" data-tilt>
+        <div class="mod-icon">🎯</div>
+        <div class="mod-name">Smart Job Feed</div>
+        <div class="mod-desc">AI filters thousands of daily listings to your exact niche. Only see jobs worth your time and connects.</div>
+        <span class="mod-badge b-ai">AI Powered</span>
+      </div>
+      <div class="mod-card reveal delay-2" data-tilt>
+        <div class="mod-icon">🔍</div>
+        <div class="mod-name">Client Vetting Score</div>
+        <div class="mod-desc">Instant GO / REVIEW / SKIP verdict on every client. Payment, hire rate, competition — scored in seconds.</div>
+        <span class="mod-badge b-core">Core Feature</span>
+      </div>
+      <div class="mod-card reveal delay-3" data-tilt>
+        <div class="mod-icon">✍️</div>
+        <div class="mod-name">AI Proposal Writer</div>
+        <div class="mod-desc">RAG-powered proposals in your voice, trained on your winning submissions. Not ChatGPT. Your style.</div>
+        <span class="mod-badge b-ai">AI Powered</span>
+      </div>
+      <div class="mod-card reveal delay-1" data-tilt>
+        <div class="mod-icon">📋</div>
+        <div class="mod-name">CRM Pipeline</div>
+        <div class="mod-desc">Kanban board from Prospecting to WON. Never lose a lead in your inbox again.</div>
+        <span class="mod-badge b-core">Core Feature</span>
+      </div>
+      <div class="mod-card reveal delay-2" data-tilt>
+        <div class="mod-icon">📈</div>
+        <div class="mod-name">Profile Optimizer</div>
+        <div class="mod-desc">Live profile score with prioritized fixes. Know exactly what's costing you Upwork search rankings.</div>
+        <span class="mod-badge b-core">Core Feature</span>
+      </div>
+      <div class="mod-card reveal delay-3" data-tilt>
+        <div class="mod-icon">💬</div>
+        <div class="mod-name">Chat Assist</div>
+        <div class="mod-desc">When a client messages you, instantly see your original bid and proposal — with AI reply suggestions.</div>
+        <span class="mod-badge b-ai">AI Powered</span>
+      </div>
+      <div class="mod-card reveal delay-1" data-tilt>
+        <div class="mod-icon">🔗</div>
+        <div class="mod-name">Connects Manager</div>
+        <div class="mod-desc">Track every connect spent. Know your cost-per-interview and boost ROI before you click send.</div>
+        <span class="mod-badge b-core">Core Feature</span>
+      </div>
+      <div class="mod-card reveal delay-2" data-tilt>
+        <div class="mod-icon">📊</div>
+        <div class="mod-name">Analytics Dashboard</div>
+        <div class="mod-desc">Win rate trends, JSS trajectory, earnings forecast — your Upwork business intelligence in one screen.</div>
+        <span class="mod-badge b-core">Core Feature</span>
+      </div>
+      <div class="mod-card reveal delay-3" data-tilt>
+        <div class="mod-icon">📱</div>
+        <div class="mod-name">Proposals Page Sync</div>
+        <div class="mod-desc">Applied via phone? UPXL auto-syncs submitted proposals into CRM. Nothing falls through the cracks.</div>
+        <span class="mod-badge b-core">Core Feature</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────── -->
+<section class="section" id="how">
+  <div class="section-inner">
+    <div class="section-center reveal">
+      <div class="tag">— How It Works</div>
+      <h2 class="section-h2">Up and running in 5 minutes.</h2>
+    </div>
+    <div class="timeline">
+      <div class="step-card reveal delay-1">
+        <div class="step-num-wrap">
+          <div class="step-num-inner">01</div>
+        </div>
+        <div class="step-title-t">Install Chrome Extension</div>
+        <div class="step-desc-t">One click. UPXL overlays directly onto Upwork — vetting scores and job signals appear inline as you browse.</div>
+      </div>
+      <div class="step-card reveal delay-3">
+        <div class="step-num-wrap">
+          <div class="step-num-inner">02</div>
+        </div>
+        <div class="step-title-t">Train It On Your Voice</div>
+        <div class="step-desc-t">Upload 3–5 past proposals. The AI learns your writing style, your rates, and your positioning in under 3 minutes.</div>
+      </div>
+      <div class="step-card reveal delay-5">
+        <div class="step-num-wrap">
+          <div class="step-num-inner">03</div>
+        </div>
+        <div class="step-title-t">Bid Smart, Close More</div>
+        <div class="step-desc-t">Every job shows a vetting score. Every proposal goes into CRM. Every client message surfaces your context.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ───────────────────────────────────────────── -->
+<section class="testimonials-section">
+  <div class="testi-label reveal">— What beta testers are saying</div>
+  <div class="testi-track-wrap">
+    <div class="testi-track" id="testi-track">
+      <!-- Cards duplicated in JS for seamless loop -->
+    </div>
+  </div>
+</section>
+
+<!-- ── SCORE RING DEMO ────────────────────────────────────────── -->
+<section class="ring-section">
+  <div class="ring-inner">
+    <div class="reveal">
+      <div class="tag">— Client Vetting Score</div>
+      <h2 class="section-h2">
+        Know in seconds.<br>
+        <em>Bid with confidence.</em>
+      </h2>
+      <p class="section-body" style="margin-bottom:32px">
+        Every client gets an automated vetting score before you spend a single connect. Payment verified, hire rate, total spent, and competition level — all calculated instantly into a GO / REVIEW / SKIP decision.
+      </p>
+      <ul class="breakdown-list" id="breakdown-list">
+        <li class="breakdown-item">
+          <div class="breakdown-label"><span>Payment Verified</span><span>+30 pts</span></div>
+          <div class="breakdown-bar"><div class="breakdown-fill" data-width="100"></div></div>
+        </li>
+        <li class="breakdown-item">
+          <div class="breakdown-label"><span>Hire Rate 73%</span><span>+22 pts</span></div>
+          <div class="breakdown-bar"><div class="breakdown-fill" data-width="73"></div></div>
+        </li>
+        <li class="breakdown-item">
+          <div class="breakdown-label"><span>Total Spent $24,500</span><span>+20 pts</span></div>
+          <div class="breakdown-bar"><div class="breakdown-fill" data-width="82"></div></div>
+        </li>
+        <li class="breakdown-item">
+          <div class="breakdown-label"><span>8 Proposals (Low Competition)</span><span>+20 pts</span></div>
+          <div class="breakdown-bar"><div class="breakdown-fill" data-width="80"></div></div>
+        </li>
+      </ul>
+    </div>
+    <div class="ring-demo reveal delay-3" id="ring-demo">
+      <div class="ring-svg-wrap">
+        <svg class="ring-svg" width="200" height="200" viewBox="0 0 200 200">
+          <circle class="ring-track" cx="100" cy="100" r="90"/>
+          <circle class="ring-progress" id="ring-progress" cx="100" cy="100" r="90"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-score" id="ring-score">0</div>
+          <div class="ring-label">/ 100</div>
+        </div>
+      </div>
+      <div class="ring-decision" id="ring-decision" style="opacity:0;transition:opacity .5s">
+        ✅ &nbsp;GO — Bid on this job
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ──────────────────────────────────────────────── -->
+<section class="cta-section" id="waitlist">
+  <div class="cta-grid" aria-hidden="true"></div>
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="cta-inner">
+    <div class="live-pill reveal">
+      <div class="live-dot"></div>
+      127 freelancers on the waitlist
+    </div>
+    <h2 class="cta-h2 reveal">
+      Your Upwork system<br>
+      starts <em>here.</em>
+    </h2>
+    <p class="cta-sub reveal">
+      Join the waitlist for early access. Beta is completely free.<br>
+      First 500 signups get <strong style="color:var(--primary)">6 months free</strong> when we launch.
+    </p>
+    <div class="offer-chips reveal">
+      <div class="chip"><div class="chip-green"></div>Free during beta</div>
+      <div class="chip"><div class="chip-green"></div>No credit card</div>
+      <div class="chip"><div class="chip-green"></div>Chrome extension included</div>
+      <div class="chip"><div class="chip-green"></div>Cancel anytime</div>
+    </div>
+    <div class="reveal" style="max-width:480px;margin:0 auto">
+      <div class="success-banner" id="cta-success">
+        ✓ &nbsp;You're on the list. We'll email you when early access opens.
+      </div>
+      <form class="hero-form-row" id="cta-form" onsubmit="handleWaitlist(event,'cta-form','cta-success')">
+        <input type="email" class="email-input" placeholder="your@email.com" required />
+        <button type="submit" class="btn btn-primary magnetic" style="white-space:nowrap;padding:12px 28px;font-size:15px">
+          Join Waitlist →
+        </button>
+      </form>
+      <p class="form-meta" style="margin-top:14px">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <a href="#" class="footer-logo"><span class="up">UP</span><span class="xl">XL</span></a>
+  <div class="footer-right">© 2026 UPXL &nbsp;·&nbsp; The Upwork Operating System</div>
+</footer>
+
+<script>
+/* ── CURSOR ─────────────────────────────────────────────────── */
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.mod-card,.testi-card,.pain-item,.metric-row,.btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+/* ── SCROLL PROGRESS ────────────────────────────────────────── */
+const prog = document.getElementById('scroll-prog');
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  const pct=(s.scrollTop/(s.scrollHeight-s.clientHeight))*100;
+  prog.style.width=pct+'%';
+  navEl.classList.toggle('scrolled',s.scrollTop>80);
+},{passive:true});
+
+/* ── WORD CYCLE ─────────────────────────────────────────────── */
+const words=['winning','closing','scaling'];
+let wi=0;
+setInterval(()=>{
+  wi=(wi+1)%words.length;
+  document.getElementById('cycleword').textContent=words[wi];
+},3000);
+
+/* ── TERMINAL TYPEWRITER ────────────────────────────────────── */
+const output = document.getElementById('terminal-output');
+const sequence = [
+  {type:'cmd', text:'upxl scan --niche "NestJS + AI" --today'},
+  {type:'out', text:'Scanning 847 new jobs...', delay:400},
+  {type:'out', text:'Applied your niche filter...', delay:200},
+  {type:'go',  text:'✓ 11 high-signal matches found', delay:300},
+  {type:'br'},
+  {type:'cmd', text:'upxl vet --job "Senior NestJS + AI Expert"'},
+  {type:'out', text:'Fetching client data...', delay:500},
+  {type:'div'},
+  {type:'row', label:'Payment Verified  ', val:'✓ YES', color:'tgo', pts:'+30 pts', delay:150},
+  {type:'row', label:'Hire Rate 73%     ', val:'HIGH', color:'tgo', pts:'+22 pts', delay:150},
+  {type:'row', label:'Spent $24,500     ', val:'SOLID', color:'tbl', pts:'+20 pts', delay:150},
+  {type:'row', label:'Competition: 8    ', val:'LOW', color:'tgo', pts:'+20 pts', delay:150},
+  {type:'div'},
+  {type:'score', text:'Score: 92/100   →   ✅ GO', delay:200},
+  {type:'br'},
+  {type:'cmd', text:'upxl propose --generate'},
+  {type:'out', text:'Loading your voice model...', delay:600},
+  {type:'mo',  text:'✓ Proposal ready in 8s. Opening draft...', delay:400},
+  {type:'br'},
+];
+
+let running=false;
+async function runTerminal(){
+  if(running)return; running=true;
+  output.innerHTML='';
+  for(const step of sequence){
+    await sleep(step.delay||80);
+    if(step.type==='cmd'){
+      const row=document.createElement('div');
+      row.className='t-line';
+      row.innerHTML=`<span class="tp">$</span><span class="tc"></span>`;
+      output.appendChild(row);
+      await typeInto(row.querySelector('.tc'), step.text, 28);
+      output.scrollTop=output.scrollHeight;
+    } else if(step.type==='out'){
+      appendLine(`<span class="to">${step.text}</span>`);
+    } else if(step.type==='go'){
+      appendLine(`<span class="to tgo">${step.text}</span>`);
+    } else if(step.type==='mo'){
+      appendLine(`<span class="to tmo">${step.text}</span>`);
+    } else if(step.type==='score'){
+      appendLine(`<span class="to" style="font-size:13.5px"><span class="tgo" style="font-weight:700">${step.text}</span></span>`);
+    } else if(step.type==='row'){
+      appendLine(`<span class="to">${step.label}&nbsp;<span class="${step.color}">${step.val}</span>&nbsp;&nbsp;<span style="color:var(--tm)">${step.pts}</span></span>`);
+    } else if(step.type==='div'){
+      const hr=document.createElement('hr');
+      hr.className='t-divider';
+      output.appendChild(hr);
+    } else if(step.type==='br'){
+      output.appendChild(document.createElement('br'));
+    }
+    output.scrollTop=output.scrollHeight;
+  }
+  // cursor
+  const cur=document.createElement('div');
+  cur.className='t-line';
+  cur.innerHTML=`<span class="tp">$</span><span class="t-cursor"></span>`;
+  output.appendChild(cur);
+  await sleep(4000);
+  running=false;
+  runTerminal();
+}
+
+function appendLine(html){
+  const el=document.createElement('div');
+  el.innerHTML=html;
+  el.style.opacity='0';el.style.transition='opacity .25s';
+  output.appendChild(el);
+  requestAnimationFrame(()=>el.style.opacity='1');
+}
+function typeInto(el, text, speed){
+  return new Promise(res=>{
+    let i=0;
+    const timer=setInterval(()=>{
+      el.textContent+=text[i++];
+      if(i>=text.length){clearInterval(timer);res();}
+    },speed);
+  });
+}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+runTerminal();
+
+/* ── TESTIMONIALS ───────────────────────────────────────────── */
+const testiData = [
+  {init:'AK',name:'Arjun K.',role:'Full Stack · Beta Tester',text:'"I used to spend 2 hours a day figuring out which jobs to bid on. UPXL cut that to 20 minutes and my win rate jumped from 6% to 14% in the first month."'},
+  {init:'SM',name:'Sara M.',role:'UX Designer · Beta Tester',text:'"The client vetting score alone is worth it. I stopped wasting connects on clients with 20% hire rates. My ROI per connect went up 3× in 6 weeks."'},
+  {init:'DT',name:'Daniel T.',role:'NestJS Dev · Beta Tester',text:'"When a client messages me days after I applied, I used to scramble to remember what I proposed. Now it\'s all right there. Game changer."'},
+  {init:'FO',name:'Fatima O.',role:'Flutter Dev · Beta Tester',text:'"The AI proposal writer sounds exactly like me. I showed a friend and they thought I wrote it. I saved 40 minutes on every single application."'},
+  {init:'BY',name:'Bekele Y.',role:'Backend Dev · Beta Tester',text:'"I skipped 34 bad clients in my first month using the GO/SKIP filter. That\'s over $30 in connects saved and zero wasted cover letters."'},
+  {init:'RC',name:'Raj C.',role:'React Dev · Beta Tester',text:'"The CRM pipeline is what I didn\'t know I needed. I had deals in 6 different Notion pages. Now everything is in one board and I\'m closing more."'},
+];
+const track = document.getElementById('testi-track');
+[...testiData,...testiData].forEach(t=>{
+  track.innerHTML += `
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">${t.text}</p>
+      <div class="testi-author">
+        <div class="testi-avatar">${t.init}</div>
+        <div>
+          <div class="testi-name">${t.name}</div>
+          <div class="testi-role">${t.role}</div>
+        </div>
+      </div>
+    </div>`;
+});
+
+/* ── SCROLL REVEAL ──────────────────────────────────────────── */
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+/* ── STAT COUNTERS ──────────────────────────────────────────── */
+function animStat(el){
+  const target=parseInt(el.dataset.target);
+  const suffix=el.dataset.suffix||'%';
+  const prefix=el.dataset.prefix||'';
+  const dur=1400;const steps=60;
+  let i=0;
+  const timer=setInterval(()=>{
+    i++;
+    const ease=1-Math.pow(1-i/steps,3);
+    const cur=Math.round(target*ease);
+    el.textContent=prefix+cur+suffix;
+    if(i>=steps){
+      clearInterval(timer);
+      el.textContent=prefix+target+suffix;
+      el.classList.add('glow');
+      setTimeout(()=>el.classList.remove('glow'),1000);
+    }
+  },dur/steps);
+}
+const statsObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-target]').forEach(animStat);
+      statsObs.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+statsObs.observe(document.getElementById('stats-bar'));
+
+/* ── SCORE RING ANIMATION ───────────────────────────────────── */
+const ringObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      animateRing(92);
+      animateBreakdown();
+      ringObs.unobserve(e.target);
+    }
+  });
+},{threshold:.4});
+ringObs.observe(document.getElementById('ring-demo'));
+
+function animateRing(score){
+  const circ=565.5;
+  const offset=circ-(score/100)*circ;
+  const prog=document.getElementById('ring-progress');
+  const scoreEl=document.getElementById('ring-score');
+  const dec=document.getElementById('ring-decision');
+  setTimeout(()=>{
+    prog.style.strokeDashoffset=offset;
+    let cur=0;
+    const dur=2000;const steps=80;
+    const timer=setInterval(()=>{
+      cur+=score/steps;
+      if(cur>=score){cur=score;clearInterval(timer);
+        setTimeout(()=>dec.style.opacity='1',300);
+      }
+      scoreEl.textContent=Math.round(cur);
+    },dur/steps);
+  },300);
+}
+function animateBreakdown(){
+  document.querySelectorAll('.breakdown-fill').forEach((el,i)=>{
+    setTimeout(()=>{el.style.width=el.dataset.width+'%'},400+i*200);
+  });
+}
+
+/* ── 3D CARD TILT ───────────────────────────────────────────── */
+document.querySelectorAll('[data-tilt]').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(600px) rotateY(${x*10}deg) rotateX(${-y*10}deg) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='perspective(600px) rotateY(0deg) rotateX(0deg) scale(1)';
+    card.style.transition='transform .5s cubic-bezier(.23,1,.32,1)';
+  });
+  card.addEventListener('mouseenter',()=>{card.style.transition='none'});
+});
+
+/* ── MAGNETIC BUTTONS ───────────────────────────────────────── */
+document.querySelectorAll('.magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2)*.25;
+    const y=(e.clientY-r.top-r.height/2)*.25;
+    btn.style.transform=`translate(${x}px,${y}px)`;
+    btn.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    btn.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+  btn.addEventListener('mouseleave',()=>{
+    btn.style.transform='translate(0,0)';
+  });
+});
+
+/* ── WAITLIST FORM ──────────────────────────────────────────── */
+function handleWaitlist(e,formId,successId){
+  e.preventDefault();
+  const form=document.getElementById(formId);
+  const email=form.querySelector('input[type="email"]').value;
+
+  // TODO: Replace with your API — e.g.:
+  // fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+  console.log('Waitlist:',email);
+
+  form.style.opacity='0';form.style.transition='opacity .3s';
+  setTimeout(()=>{
+    form.style.display='none';
+    document.getElementById(successId).classList.add('show');
+  },300);
+
+  // bump counter
+  document.querySelectorAll('.live-pill').forEach(el=>{
+    el.innerHTML='<div class="live-dot" style="width:6px;height:6px;background:var(--primary);border-radius:50%;animation:livepulse 2s ease-in-out infinite"></div>128 freelancers on the waitlist';
+  });
+  document.querySelectorAll('.form-meta strong').forEach(el=>el.textContent='128 freelancers');
+}
+</script>
+</body>
+</html>

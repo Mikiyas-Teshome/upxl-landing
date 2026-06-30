@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPXL — The Upwork Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #07090F;
+    --bg2:     #0C0F1A;
+    --bg3:     #121828;
+    --bg4:     #1A2235;
+    --mint:    #00E5A0;
+    --mint2:   #00B87A;
+    --amber:   #FFB800;
+    --red:     #FF4455;
+    --blue:    #3D9EFF;
+    --purple:  #9B6DFF;
+    --text:    #E8EDF8;
+    --muted:   #5A6680;
+    --border:  #1C2438;
+    --border2: #242E45;
+    --r:       10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(0,229,160,0.25); }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+    background: rgba(7,9,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 22px;
+    letter-spacing: -0.5px;
+    color: var(--mint);
+  }
+  .nav-logo span { color: var(--text); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--mint); }
+  .nav-cta {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px; font-weight: 600;
+    background: var(--mint); color: var(--bg);
+    border: none; border-radius: 6px;
+    padding: 8px 18px; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 100px 80px 80px;
+    max-width: 1280px; margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mint); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block; width: 24px; height: 1px;
+    background: var(--mint);
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 17px; color: var(--muted);
+    max-width: 600px; line-height: 1.65;
+    margin-bottom: 56px;
+  }
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 80px;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 120px 80px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.35;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute; top: -200px; left: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,229,160,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute; bottom: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(61,158,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--mint);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 32px; height: 1px; background: var(--mint);
+  }
+  .hero-h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 800; line-height: 1.0;
+    letter-spacing: -3px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-h1 .accent { color: var(--mint); }
+  .hero-h1 .dim { color: var(--muted); }
+  .hero-desc {
+    font-size: 19px; color: var(--muted);
+    max-width: 560px; line-height: 1.65;
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-stats {
+    display: flex; gap: 48px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-stat { }
+  .hero-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px; font-weight: 800;
+    color: var(--text); letter-spacing: -1px;
+  }
+  .hero-stat-num .mint { color: var(--mint); }
+  .hero-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ─── COMPETITOR TABLE ─── */
+  .comp-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .comp-table thead tr {
+    border-bottom: 1px solid var(--border2);
+  }
+  .comp-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); padding: 12px 16px; text-align: left;
+  }
+  .comp-table th:first-child { width: 160px; }
+  .comp-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .comp-table tbody tr:hover { background: var(--bg3); }
+  .comp-table tbody tr.upxl-row {
+    background: rgba(0,229,160,0.04);
+    border: 1px solid rgba(0,229,160,0.2);
+    border-radius: var(--r);
+  }
+  .comp-table td { padding: 14px 16px; vertical-align: middle; }
+  .comp-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+  }
+  .comp-price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--amber);
+  }
+  .upxl-row .comp-name { color: var(--mint); }
+  .upxl-row .comp-price { color: var(--mint); }
+  .tick { color: var(--mint); font-size: 14px; }
+  .cross { color: var(--red); font-size: 14px; opacity: 0.7; }
+  .partial { color: var(--amber); font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+
+  /* ─── MODULES ─── */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .module-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .module-card:hover { border-color: var(--border2); background: var(--bg3); }
+  .module-card.open { border-color: rgba(0,229,160,0.35); background: var(--bg3); }
+  .module-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 20px;
+  }
+  .module-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .module-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 700; flex: 1;
+  }
+  .module-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 4px;
+  }
+  .badge-new     { background: rgba(0,229,160,0.12);  color: var(--mint); }
+  .badge-kill    { background: rgba(255,68,85,0.12);   color: var(--red); }
+  .badge-core    { background: rgba(61,158,255,0.12);  color: var(--blue); }
+  .badge-moat    { background: rgba(155,109,255,0.12); color: var(--purple); }
+  .module-chevron {
+    color: var(--muted); font-size: 12px;
+    transition: transform 0.25s; margin-left: 8px;
+  }
+  .module-card.open .module-chevron { transform: rotate(180deg); color: var(--mint); }
+
+  .module-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+    border-top: 0px solid var(--border);
+  }
+  .module-card.open .module-body {
+    max-height: 500px;
+    border-top: 1px solid var(--border);
+  }
+  .module-body-inner { padding: 16px 20px 20px; }
+  .module-feature {
+    font-size: 12.5px; color: #8898BB;
+    padding: 5px 0; line-height: 1.5;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .module-feature::before {
+    content: '→'; color: var(--mint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; margin-top: 2px; flex-shrink: 0;
+  }
+
+  /* ─── EXTENSION COVERAGE ─── */
+  .ext-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .ext-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 20px 22px;
+    transition: border-color 0.2s;
+  }
+  .ext-card:hover { border-color: var(--border2); }
+  .ext-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 4px;
+    display: inline-block; margin-bottom: 12px;
+  }
+  .status-built  { background: rgba(0,229,160,0.12); color: var(--mint); }
+  .status-new    { background: rgba(61,158,255,0.12); color: var(--blue); }
+  .ext-page { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .ext-url {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--muted);
+    margin-bottom: 10px; word-break: break-all;
+  }
+  .ext-desc { font-size: 12.5px; color: #8898BB; line-height: 1.6; }
+
+  /* ─── TECH STACK ─── */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px; margin-bottom: 16px;
+  }
+  .tech-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 20px;
+  }
+  .tech-layer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .tech-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px; font-weight: 800;
+    color: var(--text); margin-bottom: 4px;
+  }
+  .tech-sub { font-size: 11.5px; color: var(--muted); }
+
+  /* ─── PRICING ─── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .pricing-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 28px 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .pricing-card:hover { transform: translateY(-3px); }
+  .pricing-card.featured {
+    border-color: rgba(0,229,160,0.4);
+    background: var(--bg3);
+    position: relative;
+  }
+  .featured-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--mint); color: var(--bg);
+    padding: 3px 12px; border-radius: 10px;
+    white-space: nowrap;
+  }
+  .pricing-tier {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 12px;
+  }
+  .pricing-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px; font-weight: 800;
+    letter-spacing: -2px; color: var(--text);
+    margin-bottom: 4px;
+  }
+  .pricing-price sup { font-size: 18px; letter-spacing: 0; }
+  .pricing-price sub {
+    font-size: 14px; font-weight: 400;
+    color: var(--muted); letter-spacing: 0;
+  }
+  .pricing-vs {
+    font-size: 11px; color: var(--red);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 20px;
+  }
+  .pricing-features { list-style: none; }
+  .pricing-features li {
+    font-size: 12.5px; color: #8898BB;
+    padding: 5px 0; display: flex; gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .pricing-features li:last-child { border-bottom: none; }
+  .pricing-features li::before {
+    content: '✓'; color: var(--mint);
+    font-size: 11px; margin-top: 2px; flex-shrink: 0;
+  }
+  .featured .pricing-price { color: var(--mint); }
+
+  /* ─── ROADMAP ─── */
+  .roadmap { display: flex; gap: 0; }
+  .phase {
+    flex: 1; padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    transition: background 0.2s;
+  }
+  .phase:hover { background: var(--bg3); }
+  .phase:first-child { border-radius: var(--r) 0 0 var(--r); }
+  .phase:last-child  { border-radius: 0 var(--r) var(--r) 0; }
+  .phase + .phase { border-left: none; }
+  .phase-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--muted);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px; font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .phase-items { font-size: 12px; color: #8898BB; line-height: 2.0; }
+  .p1 { background: rgba(0,229,160,0.03); }
+  .p1 .phase-title { color: var(--mint); }
+  .p2 .phase-title { color: var(--blue); }
+  .p3 .phase-title { color: var(--purple); }
+  .p4 .phase-title { color: var(--amber); }
+
+  /* ─── CHAT ASSIST FLOW ─── */
+  .flow-diagram {
+    display: flex; align-items: center; gap: 0;
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 24px 28px;
+    overflow-x: auto; margin-bottom: 48px;
+  }
+  .flow-node {
+    flex-shrink: 0; text-align: center; padding: 0 12px;
+  }
+  .flow-node-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; color: var(--muted);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .flow-node-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px; font-weight: 700;
+    color: var(--text);
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 6px; padding: 8px 12px;
+    white-space: nowrap;
+  }
+  .flow-node.hl .flow-node-val {
+    border-color: rgba(0,229,160,0.4);
+    color: var(--mint); background: rgba(0,229,160,0.06);
+  }
+  .flow-arrow {
+    color: var(--border2); font-size: 18px;
+    padding: 0 4px; flex-shrink: 0; margin-top: 24px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center; padding: 48px 80px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px; font-weight: 800;
+    color: var(--mint); margin-bottom: 8px;
+  }
+  .footer-sub { font-size: 13px; color: var(--muted); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── ACTIVE DOT ─── */
+  .nav-dot {
+    position: fixed; right: 24px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 10px; z-index: 90;
+  }
+  .nav-dot a {
+    display: block; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--border2);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-dot a.active, .nav-dot a:hover {
+    background: var(--mint); transform: scale(1.5);
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav>
+  <div class="nav-logo">UP<span>XL</span></div>
+  <div class="nav-links">
+    <a href="#hero"       class="active">Home</a>
+    <a href="#problem">Problem</a>
+    <a href="#features">Features</a>
+    <a href="#extension">Extension</a>
+    <a href="#stack">Stack</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+  <button class="nav-cta">Build This →</button>
+</nav>
+
+<!-- ─── DOT NAV ─── -->
+<div class="nav-dot">
+  <a href="#hero"      title="Home"></a>
+  <a href="#problem"   title="Problem"></a>
+  <a href="#features"  title="Features"></a>
+  <a href="#extension" title="Extension"></a>
+  <a href="#stack"     title="Stack"></a>
+  <a href="#pricing"   title="Pricing"></a>
+  <a href="#roadmap"   title="Roadmap"></a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-eyebrow">The Upwork Operating System</div>
+  <h1 class="hero-h1">
+    Win more.<br>
+    <span class="accent">Track everything.</span><br>
+    <span class="dim">Close faster.</span>
+  </h1>
+  <p class="hero-desc">
+    UPXL is the all-in-one platform for serious Upwork freelancers — from profile optimization
+    and AI proposals to a full CRM, chat assist, and revenue analytics.
+    One tool. Complete signal.
+  </p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">9<span class="mint">+</span></div>
+      <div class="hero-stat-label">Feature Modules</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">6<span class="mint">×</span></div>
+      <div class="hero-stat-label">Chrome Extension Pages</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">$<span class="mint">49</span></div>
+      <div class="hero-stat-label">vs $470/mo competitor</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">0<span class="mint">%</span></div>
+      <div class="hero-stat-label">ToS risk (human-assisted)</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─── PROBLEM ─── -->
+<section id="problem">
+  <div class="section-label reveal">Competitive Landscape</div>
+  <h2 class="section-title reveal">Every competitor<br>leaves a gap.</h2>
+  <p class="section-sub reveal">
+    GigRadar is the closest thing — but it costs $470/mo, targets agencies only,
+    carries a ban risk from bot-bidding, and has no CRM. The $49/mo slot for serious
+    solo freelancers is wide open.
+  </p>
+
+  <div class="reveal" style="overflow-x:auto;">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Price</th>
+          <th>Profile AI</th>
+          <th>Proposals</th>
+          <th>Job Vetting</th>
+          <th>Full CRM</th>
+          <th>Chat Assist</th>
+          <th>Analytics</th>
+          <th>Solo Plan</th>
+          <th>ToS Safe</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="comp-name">GigRadar</span></td>
+          <td><span class="comp-price">$470/mo</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="partial">partial</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">Pouncer.ai</span></td>
+          <td><span class="comp-price">$49/mo</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">Convertix</span></td>
+          <td><span class="comp-price">unlisted</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="partial">partial</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="tick">✓</span></td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">UpHunt</span></td>
+          <td><span class="comp-price">free</span></td>
+          <td><span class="partial">score only</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">BidPilot</span></td>
+          <td><span class="comp-price">$29/mo</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+        </tr>
+        <tr class="upxl-row">
+          <td><span class="comp-name">UPXL ✦</span></td>
+          <td><span class="comp-price">$49/mo</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+          <td><span class="tick">✓</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─── FEATURES ─── -->
+<section id="features">
+  <div class="section-label reveal">Product Modules</div>
+  <h2 class="section-title reveal">9 modules.<br>One platform.</h2>
+  <p class="section-sub reveal">Click any module to see the full feature breakdown.</p>
+
+  <div class="modules-grid reveal">
+
+    <!-- Chat Assist -->
+    <div class="module-card" onclick="toggleModule(this)">
+      <div class="module-header">
+        <div class="module-icon" style="background:rgba(0,229,160,0.1);">💬</div>
+        <span class="module-title">Chat Assist</span>
+        <span class="module-badge badge-new">NEW</span>
+        <span class="module-chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <div class="module-body-inner">
+          <div class="module-feature">Sidebar activates automatically on <code style="font-size:10px;color:var(--muted)">upwork.com/messages/*</code></div>
+          <div class="module-feature">Context panel: your bid, proposal text, job desc, client score — all in one view</div>
+          <div class="module-feature">Message intent classifier: negotiation / timeline / technical / scope change</div>
+          <div class="module-feature">AI reply drafts based on full proposal context (not generic)</div>
+          <div class="module-feature">Rate floor logic: never suggests going below your configured minimum</div>
+          <div class="module-feature">Negotiation playbook: anchor high → first concession small</div>
+          <div class="module-feature">Interview prep: job description → likely client questions + your best answers</div>
+          <div class="module-feature">One-click "Mark as Interview" — advances CRM stage from chat</div>
+          <div class="module-feature">Auto-logs conversation to CRM deal timeline</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Proposals Page Sync -->
+    <div class="module-card" onclick="toggleModule(this)">
+      <div class="module-header">
+        <div class="module-icon" style="background:rgba(61,158,255,0.1);">📋</div>
+        <span class="module-title">Proposals Sync</span>
+        <span class="module-badge badge-new">NEW</span>
+        <span class="module-chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <div class="module-body-inner">
+          <div class="module-feature">Scrapes <code style="font-size:10px;color:var(--muted)">/ab/proposals</code> — all your submitted bids, including phone applies</div>
+          <div class="module-feature">Pulls: job title, your bid amount, submitted date, current status</div>
+          <div class="module-feature">Background alarm sync every 4 hours via service worker</div>
+          <div class="module-feature">Merges into CRM with zero duplicates (keyed on job URL)</div>
+          <div class="module-feature">Flags "viewed by client but no reply" → triggers follow-up suggestion</div>
+          <div class="module-feature">Visits each proposal detail page to retrieve your written text</div>
+          <div class="module-feature">Detects status changes: Active → Interviewing → Archived → Hired</div>
+          <div class="module-feature">Fills the mobile apply gap — CRM is always complete</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Engine -->
+    <div class="module-card" onclick="toggleModule(this)">
+      <div class="module-header">
+        <div class="module-icon" style="background:rgba(255,68,85,0.1);">🧬</div>
+        <span class="module-title">Profile Engine</span>
+        <span class="module-badge badge-kill">Killer</span>
+        <span class="module-chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <div class="module-body-inner">
+          <div class="module-feature">AI profile score 0–100 with per-section breakdown and actionable fixes</div>
+          <div class="module-feature">Dynamic title generator: niche × skill × outcome formula</div>
+          <div class="module-feature">Overview rewriter trained on $100K+ earner profile patterns</div>
+          <div class="module-feature">Keyword gap analysis vs top 10 freelancers in your niche</div>
+          <div class="module-feature">Skill tag recommender: trending up vs declining skills</div>
+          <div class="module-feature">Portfolio audit: which items to show for which job types</div>
+          <div class="module-feature">A/B test two profile versions — track invite rate change over time</div>
+          <div class="module-feature">Specialized Profile migration helper (Upwork retired this May 2026)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Job Intelligence -->
+    <div class="module-card" onclick="toggleModule(this)">
+      <div class="module-header">
+        <div class="module-icon" style="background:rgba(255,184,0,0.1);">🔍</div>
+        <span class="module-title">Job Intelligence</span>
+        <span class="module-badge badge-kill">Killer</span>
+        <span class="module-chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <div class="module-body-inner">
+          <div class="module-feature">Client vetting score (payment verified, hire rate, total spent, past reviews)</div>
+          <div class="module-feature">GO / REVIEW / SKIP decision with plain-language reasoning</div>
+          <div class="module-feature">Red flag detector: scope creep language, lowball budget signals, flaky patterns</div>
+          <div class="module-feature">Connects ROI predictor: expected win probability × job value before you apply</div>
+          <div class="module-feature">Job freshness alert: applying in first 30 min = 3× better reply rate</div>
+          <div class="module-feature">Score overlay badge on search results page — no need to open each job</div>
+          <div class="module-feature">Chrome extension clips job data directly into CRM queue</div>
+          <div class="module-feature">Repeat client detector: flags clients who hired you before</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Proposal Studio -->
+    <div class="module-card" onclick="toggleModule(this)">
+      <div class="module-header">
+        <div class="module-icon" style="background:rgba(155,109,255,0.1);">✍️</div>
+        <span class="module-title">Proposal Studio</span>
+        <span class="module-badge badge-kill">Killer</span>
+        <span class="module-chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <div class="module-body-inner">
+          <div class="module-feature">AI generates full proposal from job description in one click</div>
+          <div class="module-feature">Learns YOUR writing tone from your past winning proposals</div>
+          <div class="module-feature">Unique hook generator per job — never a generic opener</div>
+          <div class="module-feature">Auto-answers client questionnaire fields intelligently</div>
+          <div class="module-feature">Length optimizer: short job = tight proposal; complex = detailed</div>
+          <div class="module-feature">Portfolio matcher: auto-picks your 2 best relevant items per job</div>
+          <div class="module-feature">A/B tracking: which proposal styles are winning for you</div>
+          <div class="module-feature">Spam / generic score check before you submit</div>
+          <div class="module-feature">Multi-language support for international clients</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CRM Dashboard -->
+    <div class="module-card" onclick="toggleModule(this)">
+      <div class="module-header">
+        <div class="module-icon" style="background:rgba(61,158,255,0.1);">📊</div>
+        <span class="module-title">CRM Dashboard</span>
+        <span class="module-badge badge-core">Core</span>
+        <span class="module-chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <div class="module-body-inner">
+          <div class="module-feature">Kanban pipeline: Submitted → Viewed → Reply → Interview → Offer → Won → Lost</div>
+          <div class="module-feature">Auto-populated from Chrome extension + Proposals page sync</div>
+          <div class="module-feature">Client 360 view: all proposals, contracts, and chat history in one place</div>
+          <div class="module-feature">Smart follow-up automation: nudges at 48h, 5d, and 10d no-response</div>
+          <div class="module-feature">Contract timeline with milestone alerts and deadline tracking</div>
+          <div class="module-feature">Client health score: risk of churn vs upsell opportunity</div>
+          <div class="module-feature">Bulk CSV import — supports your existing Excel CRM data</div>
+          <div class="module-feature">Mobile PWA for deal tracking on the go</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Revenue Analytics -->
+    <div class="module-card" onclick="toggleModule(this)">
+      <div class="module-header">
+        <div class="module-icon" style="background:rgba(0,229,160,0.1);">💰</div>
+        <span class="module-title">Revenue Analytics</span>
+        <span class="module-badge badge-core">Core</span>
+        <span class="module-chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <div class="module-body-inner">
+          <div class="module-feature">Monthly and quarterly revenue vs target with progress tracking</div>
+          <div class="module-feature">Connects spend ROI: cost-per-connect → cost-per-contract closed</div>
+          <div class="module-feature">Win rate breakdown by niche, budget tier, and client country</div>
+          <div class="module-feature">Real net income: Upwork fee tiers + your tax rate applied</div>
+          <div class="module-feature">Best day and time to bid heatmap (your personal data)</div>
+          <div class="module-feature">Proposal → Interview → Offer → Close funnel chart</div>
+          <div class="module-feature">Revenue forecasting from current pipeline weighted value</div>
+          <div class="module-feature">Benchmark: compare your stats to top earners in your niche</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agency & Team -->
+    <div class="module-card" onclick="toggleModule(this)">
+      <div class="module-header">
+        <div class="module-icon" style="background:rgba(255,184,0,0.1);">👥</div>
+        <span class="module-title">Agency & Team</span>
+        <span class="module-badge badge-core">Core</span>
+        <span class="module-chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <div class="module-body-inner">
+          <div class="module-feature">Multi-seat workspace with owner / bidder / viewer roles</div>
+          <div class="module-feature">Manage multiple Upwork profiles under one workspace</div>
+          <div class="module-feature">Shared proposal library with approval workflow before submit</div>
+          <div class="module-feature">Bidder performance leaderboard across team members</div>
+          <div class="module-feature">Client assignment and handoff system with notes</div>
+          <div class="module-feature">Sub-contractor tracker with payment split calculator</div>
+          <div class="module-feature">White-label reporting for agency clients</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Coach -->
+    <div class="module-card" onclick="toggleModule(this)">
+      <div class="module-header">
+        <div class="module-icon" style="background:rgba(155,109,255,0.1);">📚</div>
+        <span class="module-title">AI Coach</span>
+        <span class="module-badge badge-moat">Moat</span>
+        <span class="module-chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <div class="module-body-inner">
+          <div class="module-feature">"Why am I not getting replies?" — AI diagnosis from your CRM data</div>
+          <div class="module-feature">Upwork algorithm news feed: scraped Upwork community posts</div>
+          <div class="module-feature">Proposal review: submit a draft → get a score + specific improvements</div>
+          <div class="module-feature">Niche playbooks: SaaS, mobile, AI, design — what clients actually want</div>
+          <div class="module-feature">Weekly digest email: your performance metrics + market intelligence</div>
+          <div class="module-feature">Benchmark against top earners in your exact niche</div>
+          <div class="module-feature">Personal knowledge base: your wins, your style, your positioning</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─── EXTENSION ─── -->
+<section id="extension">
+  <div class="section-label reveal">Chrome Extension</div>
+  <h2 class="section-title reveal">6 pages.<br>Total coverage.</h2>
+  <p class="section-sub reveal">
+    The extension is the data layer. It silently observes every Upwork page
+    and feeds your CRM automatically — no manual entry, ever.
+  </p>
+
+  <!-- Chat Flow -->
+  <div class="flow-diagram reveal">
+    <div class="flow-node">
+      <div class="flow-node-label">Trigger</div>
+      <div class="flow-node-val">Client msgs you</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">
+      <div class="flow-node-label">Extension detects</div>
+      <div class="flow-node-val">Chat URL match</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node hl">
+      <div class="flow-node-label">CRM Lookup</div>
+      <div class="flow-node-val">Find matching deal</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node hl">
+      <div class="flow-node-label">Context panel</div>
+      <div class="flow-node-val">Bid + proposal text</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node hl">
+      <div class="flow-node-label">AI drafts reply</div>
+      <div class="flow-node-val">Based on context</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">
+      <div class="flow-node-label">You approve</div>
+      <div class="flow-node-val">One-click send</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">
+      <div class="flow-node-label">CRM logs</div>
+      <div class="flow-node-val">Auto timeline</div>
+    </div>
+  </div>
+
+  <div class="ext-grid reveal">
+    <div class="ext-card">
+      <span class="ext-status status-built">✓ Built</span>
+      <div class="ext-page">Job Listing</div>
+      <div class="ext-url">upwork.com/jobs/*</div>
+      <div class="ext-desc">Scrapes job details, calculates vetting score, clips the job to your CRM queue.</div>
+    </div>
+    <div class="ext-card">
+      <span class="ext-status status-new">New</span>
+      <div class="ext-page">Submitted Proposals</div>
+      <div class="ext-url">upwork.com/ab/proposals/*</div>
+      <div class="ext-desc">Syncs all submitted bids including phone applies. Background alarm runs every 4 hours.</div>
+    </div>
+    <div class="ext-card">
+      <span class="ext-status status-new">New</span>
+      <div class="ext-page">Chat / Messages</div>
+      <div class="ext-url">upwork.com/messages/*</div>
+      <div class="ext-desc">Chat Assist sidebar. Surfaces your bid + proposal, classifies intent, drafts AI reply.</div>
+    </div>
+    <div class="ext-card">
+      <span class="ext-status status-new">New</span>
+      <div class="ext-page">Contract Room</div>
+      <div class="ext-url">upwork.com/ab/contracts/*</div>
+      <div class="ext-desc">Detects contract award — auto-advances CRM to "Won" and logs the contract value.</div>
+    </div>
+    <div class="ext-card">
+      <span class="ext-status status-new">New</span>
+      <div class="ext-page">Search Results</div>
+      <div class="ext-url">upwork.com/nx/find-work/*</div>
+      <div class="ext-desc">Overlays GO / REVIEW / SKIP score badges on job cards. Decide without opening each job.</div>
+    </div>
+    <div class="ext-card">
+      <span class="ext-status status-new">New</span>
+      <div class="ext-page">Profile Page</div>
+      <div class="ext-url">upwork.com/freelancers/*</div>
+      <div class="ext-desc">Runs live profile score audit when you view your own profile. Shows improvement tips inline.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─── TECH STACK ─── -->
+<section id="stack">
+  <div class="section-label reveal">Architecture</div>
+  <h2 class="section-title reveal">Built with the<br>right tools.</h2>
+  <p class="section-sub reveal">Your team already knows this stack. Ship fast, scale easy.</p>
+
+  <div class="tech-grid reveal">
+    <div class="tech-card">
+      <div class="tech-layer">Frontend</div>
+      <div class="tech-name">Next.js 15</div>
+      <div class="tech-sub">App Router · RSC · Tailwind CSS</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">Backend / API</div>
+      <div class="tech-name">NestJS</div>
+      <div class="tech-sub">REST + WebSockets + BullMQ queues</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">Database</div>
+      <div class="tech-name">Supabase</div>
+      <div class="tech-sub">Postgres · Auth · Realtime</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">AI Layer</div>
+      <div class="tech-name">Claude API</div>
+      <div class="tech-sub">Proposals · Profile · Chat Assist</div>
+    </div>
+  </div>
+  <div class="tech-grid reveal">
+    <div class="tech-card">
+      <div class="tech-layer">Chrome Extension</div>
+      <div class="tech-name">MV3 ✓</div>
+      <div class="tech-sub">Clipper built · 5 new pages to add</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">Scraping</div>
+      <div class="tech-name">Apify</div>
+      <div class="tech-sub">Algorithm feed · Community posts</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">Payments</div>
+      <div class="tech-name">Stripe</div>
+      <div class="tech-sub">Subscriptions + usage billing</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">Notifications</div>
+      <div class="tech-name">Resend + Novu</div>
+      <div class="tech-sub">Transactional email + in-app</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─── PRICING ─── -->
+<section id="pricing">
+  <div class="section-label reveal">Pricing</div>
+  <h2 class="section-title reveal">10× more features.<br>Half the price.</h2>
+  <p class="section-sub reveal">
+    GigRadar charges $470/mo and still has no CRM. UPXL gives solo freelancers
+    everything they need at $49/mo — with a free tier to hook them first.
+  </p>
+
+  <div class="pricing-grid reveal">
+    <div class="pricing-card">
+      <div class="pricing-tier">Free</div>
+      <div class="pricing-price"><sup>$</sup>0</div>
+      <div class="pricing-vs">Acquisition hook</div>
+      <ul class="pricing-features">
+        <li>Profile score (read-only)</li>
+        <li>5 AI proposals / month</li>
+        <li>Basic CRM (10 deals)</li>
+        <li>Chrome extension</li>
+        <li>Export locked</li>
+      </ul>
+    </div>
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="pricing-tier">Solo Pro</div>
+      <div class="pricing-price"><sup>$</sup>49<sub>/mo</sub></div>
+      <div class="pricing-vs">vs $470/mo GigRadar</div>
+      <ul class="pricing-features">
+        <li>Unlimited proposals</li>
+        <li>Full CRM + Chat Assist</li>
+        <li>Revenue analytics</li>
+        <li>Job vetting scores</li>
+        <li>Proposals page sync</li>
+        <li>AI Coach</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier">Agency</div>
+      <div class="pricing-price"><sup>$</sup>129<sub>/mo</sub></div>
+      <div class="pricing-vs">5 seats included</div>
+      <ul class="pricing-features">
+        <li>Everything in Solo Pro</li>
+        <li>Multi-profile management</li>
+        <li>Team CRM + approvals</li>
+        <li>Performance leaderboard</li>
+        <li>White-label reports</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier">Scale</div>
+      <div class="pricing-price"><sup>$</sup>249<sub>/mo</sub></div>
+      <div class="pricing-vs">Unlimited seats</div>
+      <ul class="pricing-features">
+        <li>Everything in Agency</li>
+        <li>AI Bidder Agent (human-assisted)</li>
+        <li>Algorithm change monitor</li>
+        <li>API access</li>
+        <li>Custom onboarding</li>
+        <li>Priority support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─── ROADMAP ─── -->
+<section id="roadmap">
+  <div class="section-label reveal">Build Phases</div>
+  <h2 class="section-title reveal">Ship in 13 weeks.</h2>
+  <p class="section-sub reveal">Phase 1 gets you to a paying MVP. Each phase adds a moat.</p>
+
+  <div class="roadmap reveal">
+    <div class="phase p1">
+      <div class="phase-num">Phase 1 · Weeks 1–4</div>
+      <div class="phase-title">MVP Core</div>
+      <div class="phase-items">
+        Profile Engine<br>
+        Proposal Studio<br>
+        CRM Kanban Board<br>
+        Chrome Ext (job clip + chat)<br>
+        Supabase auth + Stripe billing
+      </div>
+    </div>
+    <div class="phase p2">
+      <div class="phase-num">Phase 2 · Weeks 5–8</div>
+      <div class="phase-title">Intelligence</div>
+      <div class="phase-items">
+        Job vetting scores<br>
+        Proposals page sync<br>
+        Revenue analytics<br>
+        Follow-up automation<br>
+        AI Coach v1
+      </div>
+    </div>
+    <div class="phase p3">
+      <div class="phase-num">Phase 3 · Weeks 9–12</div>
+      <div class="phase-title">Team Scale</div>
+      <div class="phase-items">
+        Agency / team mode<br>
+        Multi-profile management<br>
+        Proposal A/B testing<br>
+        Benchmark data<br>
+        Mobile PWA
+      </div>
+    </div>
+    <div class="phase p4">
+      <div class="phase-num">Phase 4 · Week 13+</div>
+      <div class="phase-title">Moat</div>
+      <div class="phase-items">
+        AI Bidder Agent<br>
+        Algorithm monitor<br>
+        White-label reports<br>
+        API access<br>
+        Custom onboarding
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">UPXL</div>
+  <div class="footer-sub">The Upwork Operating System · Built for serious freelancers</div>
+</footer>
+
+<script>
+  // ─── MODULE TOGGLE
+  function toggleModule(el) {
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.module-card').forEach(c => c.classList.remove('open'));
+    if (!wasOpen) el.classList.add('open');
+  }
+
+  // ─── SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (i * 0.05) + 's';
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ─── ACTIVE NAV
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const dotLinks = document.querySelectorAll('.nav-dot a');
+
+  function updateNav() {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+    dotLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', updateNav);
+  updateNav();
+
+  // ─── ANIMATED COUNTERS
+  function animateCounters() {
+    document.querySelectorAll('.hero-stat-num').forEach(el => {
+      const text = el.innerHTML;
+      const num = parseFloat(text.replace(/[^0-9.]/g, ''));
+      if (isNaN(num)) return;
+      let start = 0; const dur = 1200;
+      const step = timestamp => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = num < 10 ? (eased * num).toFixed(0) : Math.round(eased * num);
+        el.innerHTML = text.replace(String(Math.round(num)), val);
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  setTimeout(animateCounters, 400);
+</script>
+</body>
+</html>

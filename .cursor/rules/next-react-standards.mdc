@@ -1,0 +1,72 @@
+---
+description: Next.js 16 and React patterns for the UPXL landing page
+globs: "**/*.{tsx,ts}"
+alwaysApply: false
+---
+
+# Next.js 16 + React Standards
+
+## Stack
+
+- Next.js 16 App Router (`app/` directory)
+- React 19 functional components + TypeScript
+- Framer Motion for animations (prefer over CSS keyframes for complex motion)
+- Tailwind CSS 4 for styling
+
+## File Structure
+
+```
+app/
+  layout.tsx          # fonts, metadata, global providers
+  page.tsx            # landing page composition
+  globals.css         # CSS variables + Tailwind imports
+components/
+  landing/            # section components (Hero, Features, etc.)
+  ui/                 # reusable primitives (Button, Badge, etc.)
+  motion/             # shared Framer Motion wrappers
+lib/
+  constants.ts        # stats, feature data, vetting copy
+hooks/
+  useScrollProgress.ts
+  useReducedMotion.ts
+```
+
+## Component Rules
+
+- One section = one component in `components/landing/`
+- Extract repeated UI to `components/ui/`
+- Use `"use client"` only when hooks, motion, or browser APIs are needed
+- Prefer Server Components for static sections; wrap animated islands in client components
+- Colocate section-specific types with the component
+
+## Framer Motion Patterns
+
+```tsx
+// Scroll reveal — respect reduced motion
+const prefersReduced = useReducedMotion();
+<motion.div
+  initial={prefersReduced ? false : { opacity: 0, y: 28 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, margin: "-10%" }}
+  transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
+/>
+```
+
+- Hero terminal: `AnimatePresence` + staggered children or custom typewriter hook
+- Stats: `useInView` + spring counter animation
+- Cards: subtle 3D tilt via `useMotionValue` + `useTransform` (not raw DOM listeners)
+- Marquee testimonials: CSS animation fallback; pause on hover
+
+## Performance
+
+- `next/font` for Syne, Outfit, JetBrains Mono — no Google Fonts link tags
+- Lazy-load below-fold heavy animations
+- `loading="lazy"` on decorative images; prefer CSS/SVG over raster
+- No custom cursor on mobile — detect `pointer: fine` media query
+
+## Accessibility
+
+- Custom cursor is desktop-only enhancement; never hide system cursor on touch
+- All motion respects `prefers-reduced-motion`
+- Semantic landmarks: `<nav>`, `<main>`, `<section>`, `<footer>`
+- Waitlist forms: proper labels, focus rings, success announcements via `aria-live`

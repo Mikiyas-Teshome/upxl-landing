@@ -1,0 +1,36 @@
+# UPXL Landing Page — Cursor Rules Index
+
+This project builds an award-winning marketing landing page for **UPXL** (The Upwork Operating System).
+
+## Active Rules
+
+Detailed rules live in `.cursor/rules/`:
+
+| Rule | Scope |
+|------|-------|
+| `upxl-project-context.mdc` | Always — product, messaging, stats |
+| `next-react-standards.mdc` | `**/*.{tsx,ts}` — Next 16, React, Framer Motion |
+| `tailwind-design-tokens.mdc` | `**/*.{tsx,css}` — colors, typography, spacing |
+
+## Design Skill
+
+For landing page UI/UX work, read and follow:
+
+`.cursor/skills/upxl-landing-design/SKILL.md`
+
+Supporting references in the same folder: `design-system.md`, `product-context.md`, `sections-blueprint.md`
+
+## Canonical Docs
+
+- `docs/UPXL_Landing.html` — visual + interaction reference (primary)
+- `docs/UPXL_Developer_Guide.md` — full product architecture
+- `docs/upwork_bidder_knowledge_base.md` — domain intelligence
+- `docs/success_on_upwork.md` — market positioning data
+
+## Stack
+
+Next.js 16 · React 19 · Tailwind CSS 4 · Framer Motion · TypeScript
+
+## Goal
+
+Translate `UPXL_Landing.html` into a production Next.js landing page with equal or greater polish — not a generic SaaS template.
