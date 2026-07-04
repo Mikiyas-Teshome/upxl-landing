@@ -3,9 +3,8 @@ import { StructuredData } from "@/components/seo/StructuredData";
 import { getHomeAeoStructuredData } from "@/lib/fable/aeo";
 
 import { FableAlternatives } from "./FableAlternatives";
-import { FableAnswerSummary } from "./FableAnswerSummary";
 import { FableBeforeAfter } from "./FableBeforeAfter";
-import { FableEntityFacts } from "./FableEntityFacts";
+import { FableCompliance } from "./FableCompliance";
 import { FableFaq } from "./FableFaq";
 import { FableFeatures } from "./FableFeatures";
 import { FableFinalCta } from "./FableFinalCta";
@@ -25,14 +24,13 @@ export function FableLandingPage() {
         <FableNav />
         <main>
           <FableHero />
-          <FableAnswerSummary />
           <FableStats />
           <FableFeatures />
           <FableProductShowcase />
           <FableHowItWorks />
           <FableBeforeAfter />
+          <FableCompliance />
           <FableAlternatives />
-          <FableEntityFacts />
           <FableFaq />
           <FableFinalCta />
         </main>

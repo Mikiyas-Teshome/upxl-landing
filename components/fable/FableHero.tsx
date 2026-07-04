@@ -25,11 +25,9 @@ export function FableHero() {
             </Reveal>
             <Reveal delay={2}>
               <p className="sub">
-                Stop guessing. UPXL is the Upwork Chrome extension that replaces spreadsheets,
-                ChatGPT tabs, and gut feel with one intelligent system —{" "}
-                <strong>
-                  vet every client, write proposals in your voice, and track every deal to Won.
-                </strong>
+                The Upwork OS for freelancers who refuse to risk their account on auto-bidders. UPXL
+                vets every client, drafts proposals in your voice, and tracks every deal —{" "}
+                <strong>you review every bid and click Submit yourself.</strong>
               </p>
             </Reveal>
             <Reveal delay={3}>

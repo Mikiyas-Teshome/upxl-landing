@@ -85,52 +85,57 @@ export function buildPageMetadata({
 }
 
 export const HOME_METADATA = buildPageMetadata({
-  title: "UPXL — Upwork Chrome Extension | AI Proposals, Vetting & CRM",
+  title: "UPXL — Upwork Chrome Extension | ToS-Safe OS for Freelancers",
   description:
-    "UPXL is the Upwork Chrome extension and operating system for serious freelancers. Vet clients, write AI proposals in your voice, and track every deal — a smarter alternative to GigRadar and U Never Sleep. Join the waitlist.",
+    "UPXL is the Upwork OS built for ToS compliance. Vet clients, draft AI proposals in your voice, track every deal — you click Submit on every bid. No auto-bidding or auto-apply. Join the waitlist.",
   path: "/",
 });
 
 export const FAQ_ITEMS = [
   {
-    question: "What is UPXL?",
+    question: "Will UPXL get my Upwork account banned?",
     answer:
-      "UPXL is an Upwork Chrome extension and operating system for freelancers. It combines smart job discovery, client vetting, AI proposal writing in your voice, a CRM pipeline, chat assist, and analytics — all running inside Upwork.",
+      "UPXL is designed for Upwork's compliant workflow: prepare and support your work, but you decide and send. It does not auto-submit proposals, auto-bid, or perform actions faster than a human. You review every client score, edit every draft, and click Submit yourself — the pattern Upwork's automation policy allows.",
   },
   {
-    question: "Is UPXL an Upwork Chrome extension?",
+    question: "Is auto-bidding or auto-apply allowed on Upwork?",
     answer:
-      "Yes. UPXL is a Chrome extension built for Upwork. It overlays your normal Upwork workflow with client scoring, proposal drafts, pipeline tracking, and chat context — without replacing the platform you already use.",
+      "No. Upwork's help center states that unapproved bots and browser tools that automate interactions — including proposal submission at machine speed — can trigger warnings, restrictions, or permanent account blocks. AI bidding and hands-off auto-apply violate that policy regardless of which vendor sells the tool.",
+  },
+  {
+    question: "What is UPXL?",
+    answer:
+      "UPXL is the Upwork operating system — a Chrome extension that vets clients, drafts AI proposals in your voice, and tracks deals in a CRM. Unlike auto-apply tools, UPXL never sends bids for you. You stay in control on every connect you spend.",
+  },
+  {
+    question: "How is UPXL different from U Never Sleep or auto-apply tools?",
+    answer:
+      "U Never Sleep and similar services optimize for high-volume automated proposal sending. That hands-off model conflicts with Upwork's requirement that humans decide and send. UPXL automates preparation — job scoring, drafting, pipeline tracking — not submission.",
   },
   {
     question: "How is UPXL different from GigRadar?",
     answer:
-      "GigRadar focuses on agency-scale cloud automation and Business Manager workflows. UPXL is a Chrome extension built for individual freelancers and small teams who want intelligence inside Upwork — client vetting, voice-matched proposals, CRM, and analytics in one loop you control.",
+      "GigRadar targets agency-scale cloud automation and Business Manager workflows at high volume. UPXL is an Upwork OS for individual freelancers who want intelligence inside their own session — with vetting, voice-matched drafts, and manual submission on every bid.",
   },
   {
     question: "Is UPXL a GigRadar alternative?",
     answer:
-      "Yes. Freelancers searching for a GigRadar alternative often want proposal quality, client vetting, and pipeline visibility without agency overhead. UPXL delivers that as an Upwork Chrome extension with human-in-the-loop control on every bid.",
-  },
-  {
-    question: "How does UPXL compare to U Never Sleep?",
-    answer:
-      "U Never Sleep automates proposal sending at scale. UPXL takes a different approach: it helps you decide which jobs deserve a connect, drafts proposals in your voice, and tracks outcomes — so you bid smarter, not just faster.",
+      "Yes, for solo freelancers who want a ToS-aligned GigRadar alternative without agency overhead. UPXL focuses on client vetting, proposal quality, and pipeline visibility — with you clicking Submit on every proposal.",
   },
   {
     question: "Is UPXL a U Never Sleep alternative?",
     answer:
-      "Yes. If you want Upwork automation with more control over client quality and proposal voice, UPXL is a strong U Never Sleep alternative — especially for freelancers who want a Chrome extension workflow with vetting before every bid.",
+      "Yes. If you want Upwork tooling without auto-submit risk, UPXL is a U Never Sleep alternative built on human-in-the-loop control: vet clients, approve drafts, submit manually, track outcomes.",
   },
   {
-    question: "Is UPXL safe to use on Upwork?",
+    question: "Is UPXL an Upwork Chrome extension?",
     answer:
-      "UPXL is designed for human-in-the-loop freelancing: you review every client score, edit every proposal, and submit bids yourself. It augments your Upwork workflow rather than auto-submitting blind applications.",
+      "Yes. UPXL runs as a Chrome extension alongside your normal Upwork workflow — surfacing job signals, client scores, proposal drafts, and pipeline context. It augments how you work; it does not replace your judgment or your Submit click.",
   },
   {
     question: "What can UPXL do that spreadsheets and ChatGPT cannot?",
     answer:
-      "UPXL connects job discovery, client vetting, proposal generation, CRM, and analytics in one system that learns from your wins. Spreadsheets and generic ChatGPT tabs do not track connects ROI, flag bad clients, or surface reply context when a client answers weeks later.",
+      "UPXL connects job discovery, client vetting, proposal generation, CRM, and analytics in one ToS-aligned loop. Spreadsheets and generic ChatGPT tabs do not flag bad clients before you spend connects, track ROI per niche, or surface reply context when a client answers weeks later.",
   },
 ] as const;
 
@@ -138,23 +143,26 @@ export const ALTERNATIVE_ROWS = [
   {
     name: "UPXL",
     highlight: true,
-    type: "Upwork Chrome extension",
-    focus: "Vet → propose → track inside Upwork",
-    bestFor: "Freelancers who want control + intelligence",
+    type: "Upwork OS",
+    submission: "You review & click Submit",
+    automation: "Prepare only — vet, draft, track",
+    stance: "Built for Upwork ToS compliance",
   },
   {
     name: "GigRadar",
     highlight: false,
     type: "Cloud agency platform",
-    focus: "Agency automation & BM workflows",
-    bestFor: "Large agencies at high volume",
+    submission: "BM / agency submission models",
+    automation: "Agency-scale job monitoring & bidding",
+    stance: "Built for high-volume agencies",
   },
   {
     name: "U Never Sleep",
     highlight: false,
     type: "Automation service",
-    focus: "High-volume auto proposals",
-    bestFor: "Hands-off outreach at scale",
+    submission: "Automated proposal sending",
+    automation: "Auto-apply / send while you sleep",
+    stance: "Conflicts with human-must-send policy",
   },
 ] as const;
 
@@ -163,47 +171,47 @@ export const SEO_PAGES = [
     slug: "upwork-chrome-extension",
     title: "Upwork Chrome Extension — UPXL",
     navLabel: "Chrome extension",
-    shortTitle: "The Upwork Chrome extension built for serious freelancers",
+    shortTitle: "ToS-safe Upwork Chrome extension — no auto-submit",
   },
   {
     slug: "gigradar-alternative",
     title: "GigRadar Alternative — UPXL",
     navLabel: "GigRadar alt.",
-    shortTitle: "A smarter GigRadar alternative for Upwork freelancers",
+    shortTitle: "ToS-safe GigRadar alternative — you click Submit",
   },
   {
     slug: "u-never-sleep-alternative",
     title: "U Never Sleep Alternative — UPXL",
     navLabel: "UNS alt.",
-    shortTitle: "A U Never Sleep alternative with vetting and voice-matched proposals",
+    shortTitle: "U Never Sleep alternative without auto-apply",
   },
 ] as const;
 
 export const CHROME_EXTENSION_PAGE = {
-  h1: "The Upwork Chrome extension for winning freelancers",
+  h1: "The ToS-safe Upwork Chrome extension",
   intro:
-    "UPXL is a Chrome extension that runs inside Upwork — surfacing the right jobs, scoring every client, drafting proposals in your voice, and tracking every deal to Won. No more spreadsheets, ChatGPT tabs, or guesswork.",
+    "UPXL is a Chrome extension and Upwork OS that helps you vet clients, draft proposals in your voice, and track every deal — without auto-bidding or auto-submit. You click Submit on every bid.",
   sections: [
     {
-      title: "Why freelancers install an Upwork Chrome extension",
+      title: "Why Upwork freelancers avoid auto-apply extensions",
       body:
-        "The average Upwork win rate sits around 8%. Most freelancers burn connects on bad clients, late bids, and generic proposals. A purpose-built Upwork Chrome extension puts intelligence where you already work — on the job feed, proposal form, messages, and your pipeline.",
+        "Upwork's official policy prohibits unapproved automation that submits proposals or acts faster than a human. Auto-bidders and hands-off auto-apply tools — regardless of brand — sit on the wrong side of that line and can trigger account restrictions.",
     },
     {
-      title: "What UPXL does inside Chrome",
+      title: "What UPXL does — and deliberately does not do",
       body:
-        "Install UPXL from the Chrome Web Store (launching soon), open Upwork, and get Smart Job Feed alerts, GO/REVIEW/SKIP client vetting, AI proposals trained on your wins, Kanban CRM, Chat Assist for late replies, and analytics on connects ROI and niche performance.",
+        "UPXL surfaces matching jobs, scores clients with GO/REVIEW/SKIP, drafts personalized proposals with RAG on your past wins, and tracks your pipeline. It does not auto-submit proposals, auto-bid, or send applications while you sleep. You review, edit, and click Submit.",
     },
     {
-      title: "UPXL vs other Upwork Chrome extensions",
+      title: "UPXL vs auto-apply and agency automation tools",
       body:
-        "Unlike single-feature extensions that only draft proposals or only refresh the feed, UPXL is a full operating system. Compared to GigRadar's agency cloud stack or U Never Sleep's high-volume auto-send model, UPXL keeps you in control with vetting before every connect and voice-matched drafts you approve.",
+        "Compared to U Never Sleep's automated sending or GigRadar's agency-scale cloud bidding, UPXL is built for the compliant path Upwork describes: tools prepare, humans decide and send. Smarter vetting beats spray-and-pray — especially when each connect costs $2.25.",
     },
   ],
   meta: buildPageMetadata({
-    title: "Upwork Chrome Extension — UPXL | Vet, Propose & Track Deals",
+    title: "Upwork Chrome Extension — UPXL | ToS-Safe, No Auto-Submit",
     description:
-      "UPXL is the Upwork Chrome extension for freelancers. Smart job feed, client vetting, AI proposals in your voice, CRM pipeline, and analytics — running inside Upwork. Join the waitlist.",
+      "UPXL is the ToS-aligned Upwork Chrome extension. Vet clients, draft AI proposals, track deals — you click Submit on every bid. No auto-bidding or auto-apply. Join the waitlist.",
     path: "/upwork-chrome-extension",
     keywords: [
       "Upwork Chrome extension",
@@ -219,30 +227,30 @@ export const CHROME_EXTENSION_PAGE = {
 };
 
 export const GIGRADAR_ALTERNATIVE_PAGE = {
-  h1: "The GigRadar alternative built for Upwork freelancers",
+  h1: "A ToS-safe GigRadar alternative for Upwork freelancers",
   intro:
-    "Looking for a GigRadar alternative? UPXL is an Upwork Chrome extension focused on proposal quality, client vetting, and pipeline visibility — built for freelancers who want intelligence inside Upwork, not agency-scale cloud automation.",
+    "Looking for a GigRadar alternative without auto-submit risk? UPXL is an Upwork OS for solo freelancers — vet clients, draft proposals in your voice, and click Submit yourself on every bid.",
   sections: [
     {
-      title: "When to consider a GigRadar alternative",
+      title: "When agency automation is not what you need",
       body:
-        "GigRadar excels at agency workflows, Business Manager automation, and high-volume lead generation. Solo freelancers and small teams often need something lighter: vet clients before spending connects, write proposals that sound like them, and see which niches actually convert.",
+        "GigRadar excels at agency workflows, Business Manager automation, and high-volume lead generation. Solo freelancers often need something different: better client vetting, voice-matched proposals, and a workflow where they — not a bot — send every bid.",
     },
     {
-      title: "How UPXL compares to GigRadar",
+      title: "UPXL vs GigRadar on Upwork policy",
       body:
-        "UPXL runs as a Chrome extension inside your Upwork session. You get Smart Job Feed, Client Vetting Score, AI Proposal Writer with RAG on your past wins, CRM Pipeline, Chat Assist, and Analytics — with human review on every bid. No credential handoff, no blind auto-submission.",
+        "Upwork prohibits unapproved automation that submits proposals or automates interactions. UPXL takes the compliant path: prepare smarter with Smart Job Feed, Client Vetting, and AI drafts — then you review and submit manually. No credential handoff, no blind auto-submission.",
     },
     {
-      title: "Who UPXL is for",
+      title: "Who should choose UPXL over GigRadar",
       body:
-        "If you searched 'GigRadar alternative' because you want better proposals and fewer wasted connects — not another agency ops layer — UPXL is built for you. Join the waitlist for 6 months free as one of the first 500 members.",
+        "If you searched 'GigRadar alternative' because you want proposal quality and account safety — not another agency ops layer — UPXL is built for you. Join the waitlist; first 500 members get 6 months free.",
     },
   ],
   meta: buildPageMetadata({
-    title: "GigRadar Alternative — UPXL | Upwork Chrome Extension",
+    title: "GigRadar Alternative — UPXL | ToS-Safe Upwork OS",
     description:
-      "Compare UPXL vs GigRadar. UPXL is the Upwork Chrome extension alternative with client vetting, voice-matched AI proposals, CRM, and analytics for freelancers. Join the waitlist.",
+      "UPXL vs GigRadar: the ToS-aligned alternative for Upwork freelancers. Client vetting, AI proposals you approve, manual submission — no auto-bidding. Join the waitlist.",
     path: "/gigradar-alternative",
     keywords: [
       "GigRadar alternative",
@@ -257,30 +265,30 @@ export const GIGRADAR_ALTERNATIVE_PAGE = {
 };
 
 export const U_NEVER_SLEEP_ALTERNATIVE_PAGE = {
-  h1: "The U Never Sleep alternative with vetting and your voice",
+  h1: "A U Never Sleep alternative without auto-submit risk",
   intro:
-    "Searching for a U Never Sleep alternative? UPXL automates the hard parts of Upwork — job discovery, client scoring, and proposal drafting — while keeping you in the loop on every connect you spend.",
+    "U Never Sleep automates proposal sending at scale. UPXL is the alternative for freelancers who want Upwork's compliant workflow: prepare with AI, decide yourself, submit manually.",
   sections: [
     {
-      title: "What U Never Sleep optimizes for",
+      title: "Why auto-apply tools worry experienced freelancers",
       body:
-        "U Never Sleep (YouNeverSleep) focuses on high-volume Upwork outreach: monitoring feeds, generating proposals, and sending applications quickly — including while you sleep. That works when volume is the bottleneck.",
+        "Upwork's help center warns that unapproved automation — including tools that submit proposals or act faster than humans — can trigger warnings, restrictions, or permanent blocks. Auto-apply and 'proposals while you sleep' models conflict with the policy that humans must decide and send.",
     },
     {
-      title: "What UPXL optimizes for instead",
+      title: "What UPXL does instead of auto-apply",
       body:
-        "UPXL is a U Never Sleep alternative for freelancers who care about connect efficiency and reply quality. Vet clients with GO/REVIEW/SKIP scoring, draft proposals in your vocabulary with RAG, attach work samples automatically, and track funnel performance by niche.",
+        "UPXL monitors job fit, scores clients with GO/REVIEW/SKIP, drafts personalized proposals in your voice, and tracks your pipeline. You edit every draft and click Submit. No automated sending, no spray-and-pray volume plays.",
     },
     {
-      title: "Chrome extension workflow, human control",
+      title: "Better connects ROI beats more connects spent",
       body:
-        "UPXL installs as an Upwork Chrome extension. You approve every bid, edit every draft, and build a CRM history that feeds analytics. Smarter proposals beat spray-and-pray — especially when each connect costs $2.25.",
+        "At $2.25 per connect, blind volume hurts. UPXL helps you skip bad clients, write stronger proposals, and learn which niches convert — without handing submission control to an auto-bidder.",
     },
   ],
   meta: buildPageMetadata({
-    title: "U Never Sleep Alternative — UPXL | Upwork Chrome Extension",
+    title: "U Never Sleep Alternative — UPXL | No Auto-Submit",
     description:
-      "UPXL is a U Never Sleep alternative for Upwork freelancers. Chrome extension with client vetting, AI proposals in your voice, CRM, and analytics. Join the waitlist — first 500 get 6 months free.",
+      "UPXL is a ToS-safe U Never Sleep alternative. Vet clients, draft AI proposals, submit manually — no auto-apply or auto-bidding. Join the waitlist — first 500 get 6 months free.",
     path: "/u-never-sleep-alternative",
     keywords: [
       "U Never Sleep alternative",

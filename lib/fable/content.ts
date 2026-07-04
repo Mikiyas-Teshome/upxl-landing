@@ -3,14 +3,45 @@ export const SITE = {
   tagline: "The Upwork Operating System",
   title: "UPXL — Upwork Chrome Extension | AI Proposals, Vetting & CRM",
   description:
-    "UPXL is the Upwork Chrome extension and operating system for serious freelancers. Vet clients, write AI proposals in your voice, and track every deal — a smarter alternative to GigRadar and U Never Sleep. Join the waitlist.",
+    "UPXL is the Upwork OS built for ToS compliance — vet clients, draft AI proposals in your voice, and track every deal. You click Submit on every bid. No auto-bidding. No auto-apply. Join the waitlist.",
   url: "https://upxl.io",
 } as const;
+
+export const UPWORK_POLICY_URL =
+  "https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly";
+
+/** Lead copy for compliance section + AEO/llms corpus — not shown as a hero widget. */
+export const COMPLIANCE_LEAD =
+  "UPXL is the Upwork OS built on the line Upwork's own policy allows: automation can prepare and support your work, but humans must decide and send. UPXL vets clients, drafts proposals in your voice, and tracks your pipeline — you review every bid and click Submit yourself. No auto-bidding. No auto-submit.";
+
+export const COMPLIANCE_PILLARS = [
+  {
+    title: "You click Submit — every time",
+    body:
+      "UPXL never auto-submits proposals, never auto-bids, and never acts on Upwork faster than you would. It surfaces jobs, scores clients, and drafts copy — the send action is always yours.",
+  },
+  {
+    title: "Auto-apply is against Upwork ToS",
+    body:
+      "Upwork's help center is explicit: unapproved bots and browser tools that automate interactions can trigger warnings, restrictions, or permanent blocks. Hands-off proposal sending and AI bidding automation sit on the wrong side of that policy.",
+  },
+  {
+    title: "Prepare smarter, not spray-and-pray",
+    body:
+      "Compliant workflow means genuine, personalized proposals you choose to send — not machine-speed submission or identical copy fired at volume. UPXL helps you pick better jobs and write better bids, not flood the feed.",
+  },
+  {
+    title: "Your connects, your decisions",
+    body:
+      "Every connect costs real money. GO / REVIEW / SKIP vetting means you only spend connects on clients worth pursuing — then edit the AI draft, attach your work sample, and submit when you're ready.",
+  },
+] as const;
 
 export const NAV_LINKS = [
   { href: "#features", label: "Features" },
   { href: "#product", label: "Chrome extension" },
   { href: "#how", label: "How it works" },
+  { href: "#compliance", label: "ToS-safe" },
   { href: "#compare", label: "Compare" },
   { href: "#faq", label: "FAQ" },
 ] as const;
@@ -79,7 +110,7 @@ export { SHOWCASE_FEATURES } from "./showcase.generated";
 export const FLOW_STEPS = [
   { step: "01", title: "Surface", description: "Smart Feed finds high-signal jobs in your niche the hour they post." },
   { step: "02", title: "Vet", description: "Client scored in 3 seconds. GO means bid. SKIP means keep your connects." },
-  { step: "03", title: "Propose", description: "AI drafts in your voice, quality-checked, work sample attached." },
+  { step: "03", title: "Propose", description: "AI drafts in your voice, quality-checked, work sample attached — you click Submit." },
   { step: "04", title: "Track", description: "Every deal auto-clipped to your pipeline. Chat Assist converts replies to interviews." },
   { step: "05", title: "Learn", description: "Analytics feed wins back into the system. UPXL learns what wins for you." },
 ] as const;

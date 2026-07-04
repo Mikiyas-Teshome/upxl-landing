@@ -1739,6 +1739,65 @@
   padding-top: 0;
 }
 
+.fable-compliance {
+  padding-top: 0;
+}
+
+.fable-compliance-lead {
+  max-width: 680px;
+}
+
+.fable-compliance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.fable-compliance-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke-2);
+  background: linear-gradient(160deg, var(--card-bg-from), var(--card-bg-to));
+  box-shadow: var(--card-shadow);
+}
+
+.fable-compliance-card h3 {
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.fable-compliance-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+.fable-compliance-source {
+  margin-top: 24px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-faint);
+  max-width: 640px;
+}
+
+.fable-compliance-source a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .fable-compliance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* AEO — answer blocks & entity facts for AI extraction */
 .fable-aeo-wrap {
   padding: 0 0 36px;

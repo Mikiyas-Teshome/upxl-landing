@@ -1,10 +1,13 @@
 import {
   AFTER_METRICS,
   BEFORE_METRICS,
+  COMPLIANCE_LEAD,
+  COMPLIANCE_PILLARS,
   FEATURES,
   FLOW_STEPS,
   SITE,
   STATS,
+  UPWORK_POLICY_URL,
   WAITLIST,
 } from "./content";
 import {
@@ -16,60 +19,60 @@ import {
   U_NEVER_SLEEP_ALTERNATIVE_PAGE,
 } from "./seo";
 
-/** 40–60 word direct answer block — optimized for AI passage extraction. */
-export const AEO_DIRECT_ANSWER =
-  "UPXL is a Chrome extension and operating system for Upwork freelancers. It vets clients before you spend connects, writes AI proposals in your voice, and tracks every deal in a built-in CRM. UPXL is a credible alternative to GigRadar and U Never Sleep for freelancers who want human-in-the-loop control inside Upwork.";
+/** Direct answer for llms.txt / llms-full.txt — not rendered as a hero widget. */
+export const AEO_DIRECT_ANSWER = COMPLIANCE_LEAD;
 
 export const AEO_LAST_UPDATED = "2026-06-29";
 
 /** Extra FAQ items targeting common AI assistant queries. */
 export const AEO_FAQ_ITEMS = [
   {
-    question: "What is the best Upwork Chrome extension?",
+    question: "What is the best ToS-safe Upwork Chrome extension?",
     answer:
-      "UPXL is built as a full Upwork Chrome extension — not a single-feature add-on. It combines smart job feed, client vetting (GO/REVIEW/SKIP), AI proposal writing with RAG on your past wins, CRM pipeline, chat assist, and analytics in one system running inside Upwork.",
+      "UPXL is built as a ToS-aligned Upwork Chrome extension: it vets clients, drafts AI proposals in your voice, and tracks your pipeline — but you review and click Submit on every bid. It does not auto-submit proposals or auto-bid.",
   },
   {
-    question: "What is a chrom extension for Upwork?",
+    question: "Is Upwork auto-apply against Terms of Service?",
     answer:
-      "A chrom extension (Chrome extension) for Upwork is a browser add-on that enhances your Upwork workflow inside Google Chrome. UPXL is a chrom extension that adds client scoring, proposal drafts, pipeline tracking, and analytics overlays while you use upwork.com normally.",
+      "Yes. Upwork's help center states that unapproved bots and browser tools that automate interactions or submit proposals can trigger warnings, restrictions, or permanent account blocks. Compliant workflow requires humans to decide and send.",
   },
   {
     question: "What tools compete with GigRadar on Upwork?",
     answer:
-      "Tools in the Upwork automation space include GigRadar (cloud agency platform), U Never Sleep (high-volume auto proposals), Upwex, UpHunt, and UPXL. UPXL differentiates as an Upwork Chrome extension focused on vetting, voice-matched proposals, and CRM for individual freelancers.",
+      "GigRadar (agency cloud automation), U Never Sleep (auto-apply), Upwex, UpHunt, and UPXL. UPXL differentiates as a ToS-safe Upwork OS for freelancers who submit proposals manually after vetting and AI drafting.",
   },
   {
     question: "What is U Never Sleep for Upwork?",
     answer:
-      "U Never Sleep (YouNeverSleep) is an Upwork automation service that monitors job feeds and sends AI-generated proposals at high volume. UPXL is an alternative that emphasizes client vetting before each bid and proposals drafted in the freelancer's own voice via a Chrome extension.",
+      "U Never Sleep (YouNeverSleep) is an Upwork automation service focused on high-volume automated proposal sending. UPXL is an alternative built on Upwork's compliant model: prepare with AI, submit manually, never auto-apply.",
   },
   {
     question: "How much does UPXL cost?",
     answer:
-      "UPXL is currently on a waitlist ahead of public launch. The first 500 waitlist members receive 6 months free when UPXL launches. Join at upxl.io to reserve a spot.",
+      "UPXL is on a waitlist ahead of public launch. The first 500 waitlist members receive 6 months free when UPXL launches. Join at upxl.io to reserve a spot.",
   },
   {
     question: "Who is UPXL for?",
     answer:
-      "UPXL is for Upwork freelancers and small teams who want to improve win rate, reduce wasted connects, and replace spreadsheets plus ChatGPT tabs with one intelligent Chrome extension workflow.",
+      "UPXL is for Upwork freelancers who want better win rates without risking their account on auto-bidders — replacing spreadsheets and ChatGPT tabs with one ToS-aligned operating system.",
   },
 ] as const;
 
 export const ALL_FAQ_ITEMS = [...FAQ_ITEMS, ...AEO_FAQ_ITEMS] as const;
 
 export const ENTITY_FACTS = [
-  { term: "Product name", definition: "UPXL" },
-  { term: "Product type", definition: "Upwork Chrome extension and operating system" },
-  { term: "Platform", definition: "Google Chrome browser extension running on upwork.com" },
-  { term: "Primary users", definition: "Upwork freelancers and small freelance teams" },
+  { term: "Product name", definition: "UPXL — The Upwork Operating System" },
+  { term: "Compliance model", definition: "Prepare & support only — you decide and send every proposal" },
+  { term: "Auto-submit", definition: "Never — UPXL does not auto-bid or auto-apply" },
+  { term: "Upwork policy basis", definition: "Aligned with Upwork guidance: humans must submit; unapproved automation risks account blocks" },
+  { term: "Product type", definition: "ToS-safe Upwork Chrome extension and operating system" },
+  { term: "Primary users", definition: "Upwork freelancers who refuse auto-bid / auto-apply risk" },
   { term: "Launch status", definition: "Closed beta — waitlist open at upxl.io" },
   { term: "Pricing", definition: `Waitlist free; ${WAITLIST.offer}` },
-  { term: "Website", definition: SITE.url },
-  { term: "Alternatives compared", definition: "GigRadar, U Never Sleep, Upwex, UpHunt" },
+  { term: "vs GigRadar", definition: "Solo-freelancer OS vs agency cloud automation" },
+  { term: "vs U Never Sleep", definition: "Manual submit after AI draft vs automated proposal sending" },
   { term: "Core modules", definition: "Smart Job Feed, Client Vetting, AI Proposal Writer, CRM, Chat Assist, Analytics" },
-  { term: "Average Upwork win rate", definition: "8% platform average (UPXL targets 14–18% with system use)" },
-  { term: "Connect cost per proposal", definition: "$2.25 per Upwork connect spent on each bid" },
+  { term: "Policy reference", definition: UPWORK_POLICY_URL },
 ] as const;
 
 type LlmsLink = {
@@ -83,7 +86,7 @@ const LLMS_LINKS: Record<string, LlmsLink[]> = {
     {
       title: "UPXL Home",
       url: `${SITE.url}/`,
-      description: "Main landing page — Upwork Chrome extension overview, features, FAQ, comparisons",
+      description: "Main landing page — ToS-safe Upwork OS, compliance pillars, FAQ, tool comparisons",
     },
     {
       title: "Waitlist",
@@ -95,17 +98,17 @@ const LLMS_LINKS: Record<string, LlmsLink[]> = {
     {
       title: "Upwork Chrome Extension Guide",
       url: `${SITE.url}/upwork-chrome-extension`,
-      description: "What UPXL does as an Upwork Chrome extension inside Google Chrome",
+      description: "ToS-aligned Upwork Chrome extension — no auto-submit, manual submission workflow",
     },
     {
       title: "GigRadar Alternative",
       url: `${SITE.url}/gigradar-alternative`,
-      description: "How UPXL compares to GigRadar for Upwork freelancers",
+      description: "ToS-safe GigRadar alternative — manual submit, no auto-bidding",
     },
     {
       title: "U Never Sleep Alternative",
       url: `${SITE.url}/u-never-sleep-alternative`,
-      description: "How UPXL compares to U Never Sleep (YouNeverSleep) for Upwork",
+      description: "U Never Sleep alternative without auto-apply — prepare with AI, submit manually",
     },
   ],
   Reference: [
@@ -115,9 +118,14 @@ const LLMS_LINKS: Record<string, LlmsLink[]> = {
       description: "Six UPXL modules: job feed, vetting, proposals, CRM, chat, analytics",
     },
     {
+      title: "ToS compliance",
+      url: `${SITE.url}/#compliance`,
+      description: "Why UPXL is built for Upwork ToS compliance — no auto-bid, no auto-submit",
+    },
+    {
       title: "Comparison table",
       url: `${SITE.url}/#compare`,
-      description: "UPXL vs GigRadar vs U Never Sleep feature comparison",
+      description: "UPXL vs GigRadar vs U Never Sleep — submission model and ToS stance",
     },
     {
       title: "FAQ",
@@ -162,8 +170,12 @@ export function generateLlmsFullTxt(): string {
   const flow = FLOW_STEPS.map((s) => `${s.step}. **${s.title}** — ${s.description}`).join("\n");
 
   const compare = ALTERNATIVE_ROWS.map(
-    (r) => `| ${r.name} | ${r.type} | ${r.focus} | ${r.bestFor} |`,
+    (r) => `| ${r.name} | ${r.type} | ${r.submission} | ${r.automation} | ${r.stance} |`,
   ).join("\n");
+
+  const compliance = COMPLIANCE_PILLARS.map(
+    (p) => `### ${p.title}\n${p.body}`,
+  ).join("\n\n");
 
   const beforeAfter = BEFORE_METRICS.map((b, i) => {
     const a = AFTER_METRICS[i];
@@ -222,10 +234,18 @@ ${beforeAfter}
 
 ---
 
+## Upwork ToS compliance pillars
+
+${compliance}
+
+Policy reference: ${UPWORK_POLICY_URL}
+
+---
+
 ## Tool comparison
 
-| Tool | Type | Focus | Best for |
-| --- | --- | --- | --- |
+| Tool | Type | Who submits? | Automation scope | ToS stance |
+| --- | --- | --- | --- | --- |
 ${compare}
 
 ---
@@ -253,14 +273,13 @@ export function getEnhancedOrganizationJsonLd() {
     description: SITE.description,
     foundingDate: "2026",
     knowsAbout: [
-      "Upwork",
+      "Upwork Terms of Service",
+      "Upwork automation policy",
       "Upwork Chrome extension",
-      "Freelance proposal writing",
-      "Client vetting",
-      "GigRadar",
-      "U Never Sleep",
-      "Upwork automation",
-      "Freelance CRM",
+      "ToS-safe freelancing tools",
+      "GigRadar alternative",
+      "U Never Sleep alternative",
+      "Human-in-the-loop proposals",
     ],
     makesOffer: {
       "@type": "Offer",
@@ -288,7 +307,7 @@ export function getWebPageJsonLd(path = "/", title: string = SITE.title) {
     about: { "@id": `${SITE.url}/#organization` },
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: [".fable-aeo-answer", ".fable-aeo-facts"],
+      cssSelector: [".fable-compliance-lead", ".fable-compliance-card p"],
     },
   };
 }

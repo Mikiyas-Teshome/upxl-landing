@@ -8,7 +8,6 @@ import { StructuredData } from "@/components/seo/StructuredData";
 import { WAITLIST } from "@/lib/fable/content";
 import { getSeoPageAeoStructuredData } from "@/lib/fable/aeo";
 
-import { FableAnswerSummary } from "./FableAnswerSummary";
 import { Reveal } from "./Reveal";
 
 type SeoSection = {
@@ -63,8 +62,6 @@ export function SeoLandingPage({
             </Reveal>
           </div>
         </header>
-
-        <FableAnswerSummary compact />
 
         <section className="fable-section fable-seo-body">
           <div className="fable-wrap fable-seo-prose">

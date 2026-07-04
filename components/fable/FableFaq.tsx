@@ -11,13 +11,13 @@ export function FableFaq() {
         </Reveal>
         <Reveal delay={1}>
           <h2 className="fable-h2">
-            Upwork Chrome extension questions, answered
+            Upwork ToS, auto-apply, and account safety
           </h2>
         </Reveal>
         <Reveal delay={2}>
           <p className="fable-sec-sub">
-            Everything freelancers ask about UPXL, GigRadar alternatives, U Never Sleep
-            alternatives, and using a Chrome extension on Upwork.
+            Straight answers on UPXL, auto-bidding, GigRadar, U Never Sleep, and what
+            Upwork&apos;s automation policy actually allows.
           </p>
         </Reveal>
         <div className="fable-faq-list">

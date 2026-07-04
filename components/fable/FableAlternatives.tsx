@@ -13,13 +13,13 @@ export function FableAlternatives() {
         </Reveal>
         <Reveal delay={1}>
           <h2 className="fable-h2">
-            UPXL vs GigRadar, U Never Sleep & other Upwork tools
+            UPXL vs auto-apply tools on Upwork policy
           </h2>
         </Reveal>
         <Reveal delay={2}>
           <p className="fable-sec-sub">
-            UPXL is an Upwork Chrome extension built for freelancers who want vetting,
-            voice-matched proposals, and pipeline visibility — not blind auto-bidding.
+            Upwork requires humans to decide and send. Auto-bidding and automated proposal
+            submission are strictly against that policy — regardless of which tool provides them.
           </p>
         </Reveal>
         <Reveal delay={3}>
@@ -29,8 +29,9 @@ export function FableAlternatives() {
                 <tr>
                   <th scope="col">Tool</th>
                   <th scope="col">Type</th>
-                  <th scope="col">Focus</th>
-                  <th scope="col">Best for</th>
+                  <th scope="col">Who submits?</th>
+                  <th scope="col">Automation scope</th>
+                  <th scope="col">ToS stance</th>
                 </tr>
               </thead>
               <tbody>
@@ -38,8 +39,9 @@ export function FableAlternatives() {
                   <tr key={row.name} className={row.highlight ? "highlight" : undefined}>
                     <th scope="row">{row.name}</th>
                     <td>{row.type}</td>
-                    <td>{row.focus}</td>
-                    <td>{row.bestFor}</td>
+                    <td>{row.submission}</td>
+                    <td>{row.automation}</td>
+                    <td>{row.stance}</td>
                   </tr>
                 ))}
               </tbody>
