@@ -1,54 +1,53 @@
 ---
-description: UPXL product context, messaging, and landing page scope
+description: UPXL product context, routes, and repo scope
 alwaysApply: true
 ---
 
-# UPXL Landing Page — Project Context
+# UPXL Landing — Project Context
 
 ## What UPXL Is
 
-**UPXL** = "The Upwork Operating System" — a SaaS for serious Upwork freelancers and agencies.
+**UPXL** = "The Upwork Operating System" — SaaS for serious Upwork freelancers.
 
-Unified workflow: profile optimization → client vetting → AI proposals (RAG, user's voice) → CRM pipeline → chat assist → analytics. Chrome extension syncs Upwork data automatically.
+Unified workflow: profile optimization → client vetting → AI proposals (RAG, user's voice) → CRM → chat assist → analytics. Chrome extension syncs Upwork data.
 
-## Core Value Props (use in copy)
+## Routes
 
-- **Stop guessing, start winning** — precision over volume on Upwork
-- **Client Vetting Score** — instant GO / REVIEW / SKIP before spending connects ($0.15 each)
-- **AI proposals in your voice** — RAG on past winners, not generic ChatGPT
-- **Full CRM** — Kanban from submitted → won; nothing lost in inbox
-- **Chat Assist** — bid + proposal context when clients reply
-- **Connects ROI** — track spend vs revenue
+| Route | Purpose |
+|-------|---------|
+| `/` | **Canonical** Fable marketing landing (`components/fable/`) |
+| `/presentation` | Legacy investor deck (do not extend unless asked) |
+| `/internal` | Admin waitlist dashboard (auth required) |
+| `/internal/login` | Credentials login |
 
-## Verified Stats (2026 — use exactly)
+## Stack
 
-| Stat | Value |
-|------|-------|
-| Avg win rate | 8% |
-| Proposals per contract | 12:1 |
-| Work sample reply lift | +35% |
-| Clients prefer niche experts | 68% |
-| Connect cost | $0.15 |
-| Min client hire rate threshold | 40% |
+Next.js 16 App Router · React 19 · **Fable CSS** (`styles/fable.css`) · Frisma 6 + Neon · NextAuth v5 credentials · `proxy.ts` route guard
 
-## 9 Feature Modules
-
-Smart Job Feed · Client Vetting Score · AI Proposal Writer · CRM Pipeline · Profile Optimizer · Chat Assist · Connects Manager · Analytics Dashboard · Proposals Page Sync
+Fonts: **Bricolage Grotesque** (display), **Instrument Sans** (body), **JetBrains Mono** (labels).
 
 ## Canonical References
 
-- Design + copy: `docs/UPXL_Landing.html`
-- Product depth: `docs/UPXL_Developer_Guide.md`
-- Domain rules: `docs/upwork_bidder_knowledge_base.md`
+- Fable HTML source: `docs/index.html`
+- Copy + section data: `lib/fable/content.ts`
+- Showcase slides: `public/images/showcase/*` → `npm run showcase:sync` → `lib/fable/showcase.generated.ts`
 - Design skill: `.cursor/skills/upxl-landing-design/SKILL.md`
 
-## This Repo Scope
+## Legacy (do not use for new landing work)
 
-**Marketing landing page only** — Next.js 16 App Router, React 19, Tailwind CSS 4, Framer Motion. Waitlist CTA, not full app. Match award-level polish from `UPXL_Landing.html`.
+`components/landing/`, `lib/design-system/`, `docs/UPXL_Landing.html` — old v2 cinematic stack. `/presentation` only.
 
 ## Messaging Rules
 
 - Lead with **client outcomes**, not feature lists
 - Tone: confident, data-grounded, anti-generic-AI-proposal
-- Tagline variants: "Stop guessing. Start winning on Upwork." / "Your Upwork system starts here."
-- Beta offer: free during beta, first 500 get 6 months free at launch
+- Waitlist offer: **"6 months free for the first 500 waitlist members"** (`WAITLIST.offer`)
+- **Never show public waitlist member count** on the landing page (internal dashboard only)
+- Use verified stats from `lib/fable/content.ts` — do not invent numbers
+
+## Core Value Props
+
+- Client Vetting Score — GO / REVIEW / SKIP before spending connects
+- AI proposals in your voice — RAG on past winners
+- Full CRM pipeline — nothing lost in inbox
+- Chat Assist — bid + proposal context when clients reply

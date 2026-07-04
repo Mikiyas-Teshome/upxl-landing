@@ -324,7 +324,7 @@ export const UPWORK_CONSTANTS = {
   PROFILE_IMPRESSIONS_TARGET_MONTHLY: 300,
   AI_SKILL_GROWTH_YOY: 1.09,            // +109% YoY AI skill demand
   JSS_MIN_FOR_VISIBILITY: 0.80,         // Below 80% = restricted visibility
-  JSS_TOP_TIER: 0.90,                   // 90%+ = maximum algorithm favor
+  JSS_TOP_TIER: 2.25,                   // 90%+ = maximum algorithm favor
 } as const;
 ```
 

@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model WaitlistSignup {
+  id                 String    @id @default(cuid())
+  email              String    @unique
+  profileToken       String    @unique
+  source             String
+  utmSource          String?
+  utmMedium          String?
+  utmCampaign        String?
+  name               String?
+  niche              String?
+  earningsBand       String?
+  painPoint          String?
+  referralSource     String?
+  upworkUrl          String?
+  profileCompletedAt DateTime?
+  status             String    @default("waitlist")
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([createdAt])
+  @@index([niche])
+  @@index([source])
+  @@index([status])
+}

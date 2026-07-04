@@ -7,7 +7,7 @@ import { WAITLIST } from "@/lib/constants";
 import { OFFER_CHIPS } from "@/lib/landing/content";
 
 export function FinalCTA() {
-  const { count, onSignup } = useWaitlist();
+  const { onSignup } = useWaitlist();
 
   return (
     <section
@@ -40,7 +40,7 @@ export function FinalCTA() {
         <Reveal>
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-primary/22 bg-primary/10 px-[18px] py-1.5 font-mono text-[11px] tracking-wide text-primary">
             <span className="h-1.5 w-1.5 animate-live-pulse rounded-full bg-primary" />
-            {count} freelancers on the waitlist
+            Limited early access
           </div>
         </Reveal>
 
@@ -56,8 +56,7 @@ export function FinalCTA() {
           <p className="mb-10 text-[17px] leading-relaxed text-text-secondary">
             Join the waitlist for early access. Beta is completely free.
             <br />
-            {WAITLIST.betaOffer.split(" get ")[0]} get{" "}
-            <strong className="text-primary">6 months free</strong> when we launch.
+            {WAITLIST.betaOffer}
           </p>
         </Reveal>
 

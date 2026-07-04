@@ -30,8 +30,8 @@
 - Average freelancer win rate: 8%
 - Average proposal-to-hire ratio: 12:1
 - Cost per connect: $0.15
-- Standard proposal cost: 6 connects ($0.90)
-- Boosted proposal cost range: 6–40 connects ($0.90–$6.00)
+- Standard proposal cost: 6 connects ($2.25)
+- Boosted proposal cost range: 6–40 connects ($2.25–$6.00)
 - Jobs at $1,000+ on Upwork: ~32% of all postings
 - Clients preferring niche experts: 68%
 - Proposals with targeted work samples: +35% higher reply rate

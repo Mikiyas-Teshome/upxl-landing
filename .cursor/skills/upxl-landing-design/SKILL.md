@@ -1,93 +1,70 @@
 ---
 name: upxl-landing-design
-description: Designs and implements the UPXL marketing landing page with cinematic dark SaaS aesthetics. Use when building landing page sections, hero animations, waitlist UI, design tokens, Framer Motion scroll effects, glass cards, or translating sections to Next.js. Covers UPXL product messaging, vetting score visuals, and Upwork freelancer positioning.
+description: Designs and implements the UPXL Fable marketing landing page with dark/light theme, glass aesthetic, waitlist flow, product showcase carousels, and admin dashboard styling. Use when building Fable sections, fable.css tokens, waitlist modal, showcase sync, internal admin UI, copy from lib/fable/content.ts, or translating docs/index.html to Next.js.
 ---
 
-# UPXL Landing Page Design
+# UPXL Fable Landing Design
 
 ## Quick Start
 
-Before designing or coding any landing page UI:
-
-1. Read [design-system.md](design-system.md) — **v2 canonical** (Hero + StatsBar reference)
-2. Import from `@/lib/design-system` for tokens, classes, motion variants, effects
-3. Use `ScrollReveal` / `ScrollStagger` for section animations
-4. Skim [sections-blueprint.md](sections-blueprint.md) for page structure
-5. Skim [product-context.md](product-context.md) for copy
+1. Read [design-system.md](design-system.md) — Fable CSS tokens + component patterns
+2. Read [sections-blueprint.md](sections-blueprint.md) — page structure and section map
+3. Skim [product-context.md](product-context.md) — copy voice and verified stats
+4. For waitlist/admin/backend work, read [backend.md](backend.md)
 
 ## Design Philosophy
 
-**Award-winning bar:** Cinematic black hero → glass futuristic sections. Not generic SaaS.
+**Fable aesthetic:** Dark-first glass SaaS with lime/green accents. Light theme fully supported. Not generic purple-gradient templates or old v2 cinematic (Inter/Outfit) stack.
 
-- **Hero:** Video background, Inter uppercase type, white CTAs, animated module marquee
-- **Sections:** Glass cards, green ambient glow, dot grid masks, scroll-trigger reveals
-- **Signal:** Primary green `#15803D` (LOCKED) = brand / GO / success
-- **Motion:** Blur→sharp scroll reveals, stagger grids, line draws, counter glow pulses
-- **Credibility:** Real Upwork stats (8% win rate, 12:1 ratio, +35% reply lift)
+- **Typography:** Bricolage Grotesque headlines, Instrument Sans body, JetBrains Mono labels
+- **Surfaces:** Glass gradients, subtle noise, green orb glows, browser-frame mockups
+- **Motion:** `Reveal` scroll animations; showcase carousels per feature
+- **Theme:** `data-theme` on `<html>`, CSS variables in `styles/fable.css`
 
 ## Implementation Stack
 
 | Layer | Choice |
 |-------|--------|
 | Framework | Next.js 16 App Router |
-| Styling | Tailwind CSS 4 + `@/lib/design-system` presets |
-| Motion | Framer Motion + `ScrollReveal` primitives |
-| Fonts | Inter (hero/sections), Outfit (body), JetBrains Mono (labels) |
+| Landing styles | `styles/fable.css` (CSS variables, not Tailwind presets) |
+| Admin styles | `styles/internal.css` (`--internal-*` vars) |
+| Motion | Framer Motion via `components/fable/Reveal.tsx` |
+| Copy/data | `lib/fable/content.ts` |
+| Showcase | `scripts/sync-showcase.mjs` → `lib/fable/showcase.generated.ts` |
 
-## Design System Files
-
-```
-lib/design-system/
-  tokens.ts    classes.ts    motion.ts    effects.ts
-components/motion/ScrollReveal.tsx
-components/ui/CtaLink.tsx
-components/landing/layout/TrustStrip.tsx
-```
-
-## Section Build Order
+## Key Paths
 
 ```
-- [x] Hero — video bg, CTAs, module marquee
-- [x] Stats — glass cards, scroll stagger, section header
-- [ ] Problem — pain list + metrics glass card
-- [ ] Features — 3×3 glass grid with stagger
-- [ ] How It Works — timeline with line draw
-- [ ] Testimonials — marquee
-- [ ] Vetting Score — ring + breakdown
-- [ ] Final CTA — waitlist
-- [ ] Footer
+components/fable/          # FableNav, FableHero, FableProductShowcase, etc.
+components/waitlist/       # WaitlistProvider, WaitlistModal
+components/internal/       # admin dashboard
+styles/fable.css           # theme tokens
+lib/fable/content.ts       # STATS, FEATURES, WAITLIST copy
+docs/index.html            # HTML reference
 ```
 
-## Motion Guidelines
+## Section Order (live)
 
-| Element | Component | Technique |
-|---------|-----------|-----------|
-| Section header | `ScrollReveal` + `scrollFadeUp` | blur + y on scroll |
-| Card grid | `ScrollStagger` + `ScrollStaggerItem` | stagger scale + blur |
-| Stat numbers | `AnimatedCounter` | count up + neon glow |
-| Eyebrow lines | `ScrollReveal` + `lineDrawX` | scaleX draw |
-| Hero load | `fadeUpVariants` | animate on mount |
-| Marquee | CSS `animate-marquee` | module strip |
+Nav → Hero + mockup → Stats → Features → Product showcase → How it works → Before/After → Final CTA → Footer
 
-Always gate behind `useReducedMotion()`.
+## Waitlist Rules
 
-## Copy Voice
-
-- **Headlines:** Short, uppercase, outcome-first ("STOP GUESSING. START WINNING ON UPWORK.")
-- **Section titles:** Bold statement + muted second line
-- **Body:** Explain the system, not the tech stack
-- **CTAs:** "Get Early Access" / "Join Waitlist" — uppercase, tight tracking
+- Two-step: email first (persisted), optional profile modal
+- Sources: `hero` | `cta` | `nav`
+- Offer copy: `WAITLIST.offer` — first 500 get 6 months free
+- **No public member count** on landing (internal dashboard only)
 
 ## Quality Gate
 
-- [ ] Matches design-system v2 (glass cards, Inter headlines, scroll motion)
-- [ ] Primary `#15803D` unchanged
-- [ ] Reduced motion fallback works
-- [ ] Container max-w `[1180px]` aligned with nav
-- [ ] Verified stats only — no invented numbers
+- [ ] Uses `fable-*` classes and CSS variables (not hardcoded hex)
+- [ ] Copy from `lib/fable/content.ts`, verified stats only
+- [ ] Light + dark theme both readable (including native selects)
+- [ ] Waitlist inside `WaitlistProvider`; honeypot on forms
+- [ ] New showcase images synced via `npm run showcase:sync`
 
 ## Additional Resources
 
-- [design-system.md](design-system.md) — full v2 reference
-- [product-context.md](product-context.md) — features, pain points
+- [design-system.md](design-system.md) — tokens, typography, forms, modals
 - [sections-blueprint.md](sections-blueprint.md) — per-section specs
+- [product-context.md](product-context.md) — modules, pain points, copy
+- [backend.md](backend.md) — Prisma, auth, API routes, export

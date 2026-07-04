@@ -1,24 +1,19 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
-
-import { WAITLIST } from "@/lib/constants";
+import { createContext, useCallback, useContext, useMemo } from "react";
 
 type WaitlistContextValue = {
-  count: number;
   onSignup: () => void;
 };
 
 const WaitlistContext = createContext<WaitlistContextValue | null>(null);
 
 export function WaitlistProvider({ children }: { children: React.ReactNode }) {
-  const [count, setCount] = useState<number>(WAITLIST.count);
-
   const onSignup = useCallback(() => {
-    setCount((c) => c + 1);
+    // TODO: wire to waitlist API
   }, []);
 
-  const value = useMemo(() => ({ count, onSignup }), [count, onSignup]);
+  const value = useMemo(() => ({ onSignup }), [onSignup]);
 
   return <WaitlistContext.Provider value={value}>{children}</WaitlistContext.Provider>;
 }

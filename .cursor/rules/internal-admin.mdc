@@ -1,0 +1,41 @@
+---
+description: Internal admin dashboard and API conventions
+globs: "app/internal/**,app/api/internal/**,components/internal/**,styles/internal.css,lib/internal/**"
+alwaysApply: false
+---
+
+# Internal Admin
+
+## Layout
+
+- Root: `app/internal/layout.tsx` — `SessionProvider` + `.internal-shell`
+- Dashboard auth gate: `app/internal/(dashboard)/layout.tsx` — `auth()` + `InternalHeader`
+- Login: `app/internal/login/` — no auth gate; Suspense for `useSearchParams`
+
+## Styling
+
+[`styles/internal.css`](styles/internal.css) uses `--internal-*` CSS variables on `.internal-shell`.
+
+- Dark defaults; light via `[data-theme="light"] .internal-shell`
+- `color-scheme: dark|light` for native form controls
+- Filter selects: `.internal-filter-select-wrap` + `appearance: none`
+- Reuse `ThemeToggle` from fable in header (shared `data-theme`)
+
+## Data Access
+
+- Stats: `getDashboardStats()` — aggregations only
+- Table: `getSignups(filters)` — paginated (25/page)
+- Export: `getSignupsForExport(filters)` — all matches, no `profileToken`
+- Shared filter builder: `buildSignupWhere(filters)`
+
+## Filters (URL searchParams)
+
+`q`, `niche`, `source`, `profile` (complete|incomplete), `status`, `from`, `to`, `page`
+
+Pagination links must preserve filter query string.
+
+## Security
+
+- `proxy.ts` guards `/internal/*` pages only
+- API routes must call `auth()` independently
+- Never expose `profileToken` or admin data on public routes

@@ -90,7 +90,7 @@ export const sectionHeaderBlock = "mx-auto max-w-[640px] text-center";
 
 /** Section title — major sections only (Problem, Features, etc.) */
 export const sectionTitle =
-  "font-hero text-[clamp(1.875rem,4vw,2.75rem)] font-semibold uppercase leading-[1.1] tracking-[-0.02em] text-white";
+  "font-hero text-[clamp(1.625rem,3.2vw,2.375rem)] font-semibold uppercase leading-[1.12] tracking-[-0.02em] text-white";
 
 /** Subsection eyebrow — compact bands below hero (Stats, marquees) */
 export const subsectionEyebrow =
@@ -124,23 +124,31 @@ export const statValueLg =
   "font-hero text-[clamp(2rem,3.2vw,2.75rem)] font-semibold tabular-nums leading-none tracking-[-0.03em] text-white";
 
 /** Major section padding */
-export const sectionPadding = "px-6 py-20 lg:px-10 lg:py-28";
+export const sectionPadding = "px-6 py-16 lg:px-10 lg:py-24";
 
-/** Pain point row — red accent on hover */
-export const painCard =
-  "group relative flex items-start gap-3 overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3.5 backdrop-blur-sm transition-[border-color,transform,box-shadow] duration-400 hover:translate-x-1 hover:border-skip/30 hover:bg-skip/[0.04] hover:shadow-[0_12px_40px_rgba(255,68,85,0.1)]";
+/** Pain panel — mirrors metricsPanel, red accent */
+export const painPanel =
+  "group/panel relative flex h-full flex-col overflow-hidden rounded-2xl border border-skip/20 bg-gradient-to-b from-skip/[0.04] to-white/[0.01] shadow-[0_24px_64px_rgba(0,0,0,0.35)] backdrop-blur-md transition-[border-color,box-shadow] duration-500 hover:border-skip/35 hover:shadow-[0_32px_72px_rgba(0,0,0,0.45),0_0_56px_rgba(255,68,85,0.08)]";
+
+/** Pain panel header */
+export const painPanelHeader =
+  "relative flex items-center justify-between gap-3 border-b border-skip/15 bg-skip/[0.06] px-5 py-4";
+
+/** Pain list row — mirrors metricRow */
+export const painRow =
+  "group/row relative flex items-start gap-3 py-3.5 transition-colors duration-300 hover:bg-skip/[0.04] sm:px-1";
 
 /** Metrics / success panel — green accent glass */
 export const metricsPanel =
-  "group relative overflow-hidden rounded-2xl border border-primary/20 bg-white/[0.02] backdrop-blur-md transition-[border-color,box-shadow] duration-500 hover:border-primary/35 hover:shadow-[0_32px_64px_rgba(0,0,0,0.4),0_0_48px_rgba(21,128,61,0.08)]";
+  "group/panel relative overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-b from-white/[0.04] to-white/[0.01] shadow-[0_24px_64px_rgba(0,0,0,0.35)] backdrop-blur-md transition-[border-color,box-shadow] duration-500 hover:border-primary/40 hover:shadow-[0_32px_72px_rgba(0,0,0,0.45),0_0_56px_rgba(21,128,61,0.1)]";
 
 /** Metrics panel header */
 export const metricsPanelHeader =
-  "flex items-center gap-2.5 border-b border-primary/15 bg-primary/[0.06] px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.1em] text-primary";
+  "relative flex items-center justify-between gap-3 border-b border-primary/15 bg-primary/[0.07] px-5 py-4";
 
-/** Metric row inside panel */
+/** Metric row inside panel — list style */
 export const metricRow =
-  "group/row relative flex items-center justify-between overflow-hidden rounded-lg border border-white/[0.06] bg-black/20 px-4 py-3 transition-[border-color,background-color] duration-300 hover:border-primary/25 hover:bg-primary/[0.04]";
+  "group/row relative flex items-center justify-between gap-4 py-3.5 transition-colors duration-300 hover:bg-primary/[0.03] sm:px-1";
 
 /** Stats section shell — alias for subsection band */
 export const statsSectionShell = subsectionShell;

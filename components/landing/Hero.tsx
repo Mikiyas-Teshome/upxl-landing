@@ -5,20 +5,17 @@ import { Star } from "lucide-react";
 
 import { HeroVideoBackground } from "@/components/effects/HeroVideoBackground";
 import { TrustStrip } from "@/components/landing/layout/TrustStrip";
-import { useWaitlist } from "@/components/landing/WaitlistProvider";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import {
   fadeUpVariants,
   heroHeadline,
   heroSubhead,
-  socialProofText,
 } from "@/lib/design-system";
 import { HERO_MODULE_STRIP } from "@/lib/constants";
 
 export function Hero() {
   const reduced = useReducedMotion();
-  const { count } = useWaitlist();
 
   return (
     <section
@@ -87,7 +84,9 @@ export function Hero() {
               />
             ))}
           </div>
-          <p className={socialProofText}>{count}+ freelancers on the waitlist</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-hero-muted">
+            First 500 get 6 months free
+          </p>
         </m.div>
       </div>
 

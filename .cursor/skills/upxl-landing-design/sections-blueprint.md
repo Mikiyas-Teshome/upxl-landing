@@ -1,204 +1,137 @@
-# Landing Page Sections Blueprint
+# Fable Landing Sections Blueprint
 
-Maps `docs/UPXL_Landing.html` sections to React components. Build top-to-bottom.
-
----
-
-## 1. Global Shell (`app/layout.tsx`)
-
-**Metadata:**
-- Title: `UPXL — The Upwork Operating System`
-- Description: `Stop guessing. Start winning on Upwork. UPXL vets clients, writes AI proposals, and tracks every deal — automatically.`
-
-**Includes:** NoiseOverlay, GridBackground (or in page), ScrollProgress, CustomCursor (client, desktop-only)
+Maps `docs/index.html` → `components/fable/`. Build order top-to-bottom.
 
 ---
 
-## 2. Navbar (`Navbar.tsx`)
+## Global Shell
 
-- Fixed 64px, glass blur, border-b
-- Logo: UP (green) + XL (white)
-- Links: Features · How It Works · Early Access
-- CTA: "Join Waitlist" → `#waitlist`
-- On scroll >80px: border tint primary/20
+**`app/layout.tsx`:** fonts (`lib/fonts.ts`), `ThemeProvider`, `fable.css`, theme init script on `<html>`
+
+**`FableLandingPage.tsx`:** wraps in `WaitlistProvider`, renders `.fable-page`
 
 ---
 
-## 3. Hero (`Hero.tsx` + `HeroTerminal.tsx`)
+## 1. Nav — `FableNav.tsx`
 
-**Layout:** 2-col grid lg+, min-h-screen, pt-32
-
-**Left column:**
-- Eyebrow: `— Upwork Operating System`
-- H1: `Stop guessing.` / cycling word (`winning` → `closing` → `scaling`) / `on Upwork.`
-- Sub: `UPXL vets clients in seconds, writes proposals in your voice, and tracks every deal — so you bid less and close more.`
-- WaitlistForm + meta: `Free during beta · 127 freelancers already on the list`
-- Floating badges: GO Score 92/100 · Win Rate +18% · Connects saved 47
-
-**Right column (lg+ only):**
-- Animated terminal demo (see Terminal Sequence below)
-
-**Background:** 3 drifting orbs within hero
+- Logo, anchor links from `NAV_LINKS` in `content.ts`
+- `ThemeToggle` + waitlist CTA → `openWaitlist("nav")` (not just `#waitlist`)
+- Scroll state: `.fable-nav.scrolled`
 
 ---
 
-## 4. Stats Bar (`StatsBar.tsx`)
+## 2. Hero — `FableHero.tsx` + `HeroMockup.tsx`
 
-Full-width band, surface bg, 4 stats with dividers:
-
-| Value | Label |
-|-------|-------|
-| 8% | Average Upwork Win Rate |
-| 12:1 | Proposals Per Contract |
-| +35% | Reply Lift with Work Sample |
-| 68% | Clients Prefer Niche Experts |
-
-Animate numbers on scroll into view with glow flash at end.
+- Badge, headline, subcopy, `WaitlistForm` (`source="hero"`)
+- Right: animated dashboard mockup (gauge, metrics, radar)
+- Waitlist note uses `WAITLIST.offer` — no member count
 
 ---
 
-## 5. Problem Section (`ProblemSection.tsx`)
+## 3. Stats — `FableStats.tsx`
 
-**Left:** Tag `— The Problem` · H2 `Upwork rewards systems, not just skills.` · body copy · 5 pain items with ✗
-
-**Right:** "UPXL — After 30 Days" metrics card (5 rows with deltas)
-
----
-
-## 6. Features Grid (`FeaturesGrid.tsx`)
-
-**Header (centered):** Tag `— The System` · H2 `9 modules. One operating system.`
-
-**Grid:** 3×3 on desktop, 9 ModuleCard components
-
-Each card: icon · name · description · badge (AI Powered / Core Feature) · data-tilt
-
-See `product-context.md` for module names/descriptions.
+- 4 stats from `STATS` in `content.ts`
+- Animated counters on scroll
+- Verified numbers only (8% win rate, 12:1, $2.25 connects, +35% reply lift)
 
 ---
 
-## 7. How It Works (`HowItWorks.tsx`)
+## 4. Features — `FableFeatures.tsx`
 
-**Header:** Tag `— How It Works` · H2 `Up and running in 5 minutes.`
-
-**Timeline:** 3 steps with numbered circles connected by gradient line
-
-| # | Title | Description |
-|---|-------|-------------|
-| 01 | Install Chrome Extension | Overlays on Upwork, vetting inline |
-| 02 | Train It On Your Voice | Upload 3–5 proposals, ~3 min |
-| 03 | Bid Smart, Close More | Vetting + CRM + chat context |
+- 6 modules from `FEATURES` in `content.ts`
+- `FeatureCard` + `FeatureIcon` grid
+- Anchor: `#features`
 
 ---
 
-## 8. Testimonials (`TestimonialsMarquee.tsx`)
+## 5. Product Showcase — `FableProductShowcase.tsx`
 
-- Label: `— What beta testers are saying`
-- Infinite horizontal scroll, 6 cards duplicated for seamless loop
-- Pause on hover, edge fade gradients
-- Card: 5 stars · quote · avatar initials · name · role
-
----
-
-## 9. Vetting Score Demo (`VettingScoreDemo.tsx`)
-
-**Left:** Tag `— Client Vetting Score` · H2 `Know in seconds. Bid with confidence.` · explanation · 4 breakdown bars
-
-**Right:** SVG ring animating 0→92 · "✅ GO — Bid on this job" pill
-
-Breakdown bars animate width on scroll into view.
+- Tab per feature from `SHOWCASE_FEATURES` (generated)
+- `ShowcaseCarousel` — animated slides per feature
+- Anchor: `#product`
+- Add images → `scripts/sync-showcase.mjs` → `npm run showcase:sync`
 
 ---
 
-## 10. Final CTA (`FinalCTA.tsx`)
+## 6. How It Works — `FableHowItWorks.tsx`
 
-**id:** `waitlist`
-
-- Live pill: pulsing dot + waitlist count
-- H2: `Your Upwork system starts here.`
-- Sub + offer chips (Free beta · No credit card · Extension · Cancel anytime)
-- WaitlistForm duplicate
-- Grid + glow background effects
+- Flow steps from `FLOW_STEPS` in `content.ts`
+- Numbered nodes + connecting line
+- Anchor: `#how`
 
 ---
 
-## 11. Footer (`Footer.tsx`)
+## 7. Before/After — `FableBeforeAfter.tsx`
 
-Logo + `© 2026 UPXL · The Upwork Operating System`
+- Pain vs results comparison columns
+- Anchor: `#results`
 
 ---
 
-## Terminal Animation Sequence
+## 8. Final CTA — `FableFinalCta.tsx`
 
-Loop after 4s pause. Commands and output:
+- `WaitlistForm` with `source="cta"`
+- Offer chips from `WAITLIST` copy
+- Anchor: `#waitlist`
+
+---
+
+## 9. Footer — `FableFooter.tsx`
+
+- Logo, tagline, minimal links
+
+---
+
+## Waitlist Flow
 
 ```
-$ upxl scan --niche "NestJS + AI" --today
-  Scanning 847 new jobs...
-  Applied your niche filter...
-  ✓ 11 high-signal matches found
-
-$ upxl vet --job "Senior NestJS + AI Expert"
-  Fetching client data...
-  ─────────────────
-  Payment Verified   ✓ YES    +30 pts
-  Hire Rate 73%      HIGH     +22 pts
-  Spent $24,500      SOLID    +20 pts
-  Competition: 8     LOW      +20 pts
-  ─────────────────
-  Score: 92/100   →   ✅ GO
-
-$ upxl propose --generate
-  Loading your voice model...
-  ✓ Proposal ready in 8s. Opening draft...
+WaitlistForm (hero/cta) ──POST──► /api/waitlist
+       │                              │
+       └── opens ──► WaitlistModal (profile step)
+                              │
+                    PATCH /api/waitlist/profile
 ```
 
-Implement with staggered Framer Motion or custom typewriter hook.
+Nav CTA opens `WaitlistModal` email step via `openWaitlist("nav")`.
+
+Profile fields (all optional): name, niche, earnings, pain, referral, Upwork URL.
 
 ---
 
-## WaitlistForm Behavior
-
-1. Email input + submit button
-2. On submit: fade form, show success banner
-3. Increment waitlist counter (127→128) — wire to API later
-4. TODO API: `POST /api/waitlist`
-
----
-
-## Page Flow Diagram
+## Page Flow
 
 ```
-Nav
- ↓
-Hero (terminal)
- ↓
-Stats Bar
- ↓
-Problem
- ↓
-Features (#features)
- ↓
-How It Works (#how)
- ↓
-Testimonials
- ↓
-Vetting Score Demo
- ↓
-Final CTA (#waitlist)
- ↓
-Footer
+FableNav
+  ↓
+FableHero (mockup)
+  ↓
+FableStats
+  ↓
+FableFeatures (#features)
+  ↓
+FableProductShowcase (#product)
+  ↓
+FableHowItWorks (#how)
+  ↓
+FableBeforeAfter (#results)
+  ↓
+FableFinalCta (#waitlist)
+  ↓
+FableFooter
 ```
 
 ---
 
-## Award-Level Enhancements (beyond HTML reference)
+## Legacy Routes (do not extend)
 
-Consider adding when polishing:
+- `/presentation` — `components/presentation/`
+- `components/landing/` — old v2 cinematic landing
+- `docs/UPXL_Landing.html` — superseded by `docs/index.html`
 
-- Page load stagger on hero elements
-- Smooth anchor scroll with offset for fixed nav
-- Subtle parallax on orbs tied to scroll
-- WebGL or canvas grid distortion on hero (optional, performance-gated)
-- OpenGraph image with terminal + score ring preview
-- Lighthouse 95+ target: minimal JS, optimized fonts
+---
+
+## Admin (separate from landing page)
+
+`/internal` — stats grid, filterable signups table, CSV export, theme toggle in header.
+
+See [backend.md](backend.md).

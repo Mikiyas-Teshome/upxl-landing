@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPXL — The Upwork Operating System</title>
+<meta name="description" content="UPXL replaces spreadsheets, ChatGPT tabs and guesswork with one intelligent system for Upwork freelancers. Vet clients, write proposals in your voice, track every deal. Join the waitlist.">
+<link rel="icon" type="image/png" href="upxl_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#050807;
+  --bg-2:#080d0a;
+  --surface:rgba(255,255,255,.028);
+  --surface-2:rgba(255,255,255,.05);
+  --stroke:rgba(163,230,53,.10);
+  --stroke-2:rgba(255,255,255,.08);
+  --green:#4ade80;
+  --green-deep:#16a34a;
+  --lime:#a3e635;
+  --amber:#fbbf24;
+  --red:#f87171;
+  --ink:#e8f0ea;
+  --ink-dim:#9fb3a6;
+  --ink-faint:#5c6f63;
+  --grad:linear-gradient(100deg,#a3e635 0%,#4ade80 45%,#16a34a 100%);
+  --font-display:"Bricolage Grotesque",sans-serif;
+  --font-body:"Instrument Sans",sans-serif;
+  --font-mono:"JetBrains Mono",monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(163,230,53,.25);color:#fff}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* ============ ATMOSPHERE ============ */
+.noise{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+.orb-1{width:640px;height:640px;top:-220px;left:-160px;background:radial-gradient(circle,rgba(74,222,128,.14),transparent 65%)}
+.orb-2{width:520px;height:520px;top:120px;right:-180px;background:radial-gradient(circle,rgba(163,230,53,.10),transparent 65%)}
+/* .grid-lines{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(163,230,53,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(163,230,53,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);
+} */
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  transition:background .4s,border-color .4s,backdrop-filter .4s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{background:rgba(5,8,7,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--stroke)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo img{height:30px;width:auto;filter:brightness(1.75) saturate(1.1);transition:filter .3s}
+.nav-logo:hover img{filter:brightness(2) saturate(1.2) drop-shadow(0 0 10px rgba(163,230,53,.5))}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{font-size:14px;font-weight:500;color:var(--ink-dim);transition:color .25s}
+.nav-links a:hover{color:var(--lime)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-body);font-weight:600;font-size:15px;
+  padding:13px 26px;border-radius:100px;border:none;
+  background:var(--grad);color:#04150a;
+  box-shadow:0 0 0 1px rgba(163,230,53,.35),0 8px 32px -8px rgba(74,222,128,.45);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+  position:relative;white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(163,230,53,.5),0 14px 44px -8px rgba(74,222,128,.6)}
+.btn:active{transform:translateY(0)}
+.btn-sm{padding:10px 20px;font-size:14px}
+.btn-ghost{
+  background:transparent;color:var(--ink);
+  box-shadow:inset 0 0 0 1px var(--stroke-2);
+}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px rgba(163,230,53,.4);color:var(--lime)}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding:168px 0 90px;overflow:hidden}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--lime);padding:8px 16px;border-radius:100px;
+  border:1px solid rgba(163,230,53,.22);background:rgba(163,230,53,.06);
+}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(163,230,53,.55)}55%{box-shadow:0 0 0 8px rgba(163,230,53,0)}}
+.hero h1{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(44px,6.4vw,82px);line-height:1.02;letter-spacing:-.025em;
+  margin:26px 0 22px;max-width:820px;
+}
+.hero h1 .grad{
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  position:relative;display:inline-block;
+}
+.hero .sub{font-size:clamp(17px,1.7vw,20px);color:var(--ink-dim);max-width:620px;margin-bottom:38px}
+.hero .sub strong{color:var(--ink);font-weight:600}
+
+/* waitlist form */
+.waitlist{max-width:520px}
+.wl-form{display:flex;gap:10px;position:relative}
+.wl-form input{
+  flex:1;min-width:0;padding:15px 20px;border-radius:100px;
+  background:rgba(255,255,255,.045);border:1px solid var(--stroke-2);
+  color:var(--ink);font-family:var(--font-body);font-size:15px;outline:none;
+  transition:border-color .3s,box-shadow .3s,background .3s;
+}
+.wl-form input::placeholder{color:var(--ink-faint)}
+.wl-form input:focus{border-color:rgba(163,230,53,.5);box-shadow:0 0 0 4px rgba(163,230,53,.08);background:rgba(255,255,255,.06)}
+.wl-form.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.wl-note{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);margin-top:14px;letter-spacing:.02em}
+.wl-note b{color:var(--green);font-weight:500}
+.wl-success{
+  display:none;align-items:center;gap:12px;padding:16px 22px;border-radius:100px;
+  background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.3);
+  color:var(--green);font-weight:600;font-size:15px;
+}
+.wl-success.show{display:flex;animation:popIn .5s var(--ease)}
+@keyframes popIn{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
+.wl-success .check{
+  width:26px;height:26px;border-radius:50%;background:var(--grad);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.wl-success .check svg{width:14px;height:14px;stroke:#04150a;stroke-width:3.2;fill:none}
+.wl-success .check svg path{stroke-dasharray:20;stroke-dashoffset:20;animation:draw .5s .15s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* hero layout + mockup */
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.mock-scene{perspective:1200px;position:relative}
+.mock{
+  transform-style:preserve-3d;
+  transform:rotateX(4deg) rotateY(-7deg);
+  transition:transform .6s var(--ease);
+  position:relative;
+}
+.card{
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  border:1px solid var(--stroke-2);border-radius:var(--radius);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.7);
+}
+.mock-main{padding:26px;position:relative;z-index:2}
+.mock-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.mock-title{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.tag-go{
+  font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.1em;
+  color:#04150a;background:var(--grad);padding:5px 14px;border-radius:100px;
+  box-shadow:0 4px 18px -4px rgba(74,222,128,.6);
+}
+/* profile match (gauge + stats) — dark replica of the real UPXL UI */
+.mock-match{display:grid;grid-template-columns:auto 1fr;gap:8px 26px;align-items:center}
+.gauge-wrap{position:relative;width:150px}
+.gauge-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:12;stroke-linecap:round}
+.gauge-val{
+  fill:none;stroke:url(#gaugeGrad);stroke-width:12;stroke-linecap:round;
+  stroke-dasharray:176;stroke-dashoffset:176;
+  transition:stroke-dashoffset 1.6s var(--ease);
+}
+.gauge-num{
+  position:absolute;left:0;right:0;bottom:2px;text-align:center;
+  font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1;
+}
+.gauge-cap{grid-column:1;font-size:11.5px;color:var(--ink-dim);text-align:center;max-width:150px;line-height:1.45;margin-top:2px}
+.match-stats{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:9px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 14px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}
+.mrow .k{font-size:13px;color:var(--ink-dim)}
+.mrow .v{font-family:var(--font-mono);font-weight:700;font-size:15px;color:var(--green)}
+/* skill radar + opportunity score */
+.mock-duo{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;margin-top:18px}
+.mini{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:13px;padding:14px 15px}
+.mini-t{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+.radar-grid{stroke:rgba(255,255,255,.09);fill:none;stroke-width:1}
+.radar-data{
+  fill:rgba(74,222,128,.28);stroke:var(--lime);stroke-width:1.5;stroke-linejoin:round;
+  transform:scale(.4);opacity:0;transform-origin:75px 65px;
+  transition:transform 1.3s .4s var(--ease),opacity 1s .4s var(--ease);
+}
+.mock.fired .radar-data{transform:scale(1);opacity:1}
+.radar-lab{font-family:var(--font-mono);font-size:7.5px;fill:var(--ink-faint);letter-spacing:.04em}
+.opp{display:flex;flex-direction:column;gap:12px}
+.opp-row .t{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-dim);margin-bottom:6px}
+.opp-row .t b{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--green)}
+.opp-bar{height:5px;border-radius:100px;background:rgba(255,255,255,.06);overflow:hidden}
+.opp-bar i{display:block;height:100%;width:0;border-radius:100px;background:var(--grad);transition:width 1.4s .3s var(--ease)}
+.mock-bar{margin-top:22px}
+.mock-bar .row{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-faint);margin-bottom:8px;letter-spacing:.06em}
+.mock-bar .row b{color:var(--lime);font-weight:500}
+.qbar{height:6px;border-radius:100px;background:rgba(255,255,255,.06);overflow:hidden}
+.qbar i{display:block;height:100%;width:0;border-radius:100px;background:var(--grad);transition:width 1.4s .5s var(--ease)}
+/* floating chips */
+.chip{
+  position:absolute;padding:12px 16px;border-radius:14px;z-index:3;
+  font-family:var(--font-mono);font-size:11.5px;
+  animation:float 6s ease-in-out infinite;
+}
+.chip .cl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:3px}
+.chip-1{top:-28px;right:8px;animation-delay:.8s}
+.chip-1 .cv{color:var(--lime);font-weight:700}
+.chip-2{bottom:-24px;left:-18px;animation-delay:1.8s}
+.chip-2 .cv{color:var(--green);font-weight:700}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+
+/* ============ SECTIONS ============ */
+section{position:relative;padding:104px 0}
+.kicker{
+  font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--green);display:flex;align-items:center;gap:12px;margin-bottom:18px;
+}
+.kicker::before{content:"";width:28px;height:1px;background:var(--grad)}
+h2{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.02em;
+  max-width:640px;
+}
+.sec-sub{color:var(--ink-dim);font-size:17px;max-width:560px;margin-top:16px}
+
+/* stats strip */
+.stats{padding:70px 0;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);background:var(--bg-2)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat{text-align:left;padding:0 8px}
+.stat .num{
+  font-family:var(--font-display);font-weight:800;font-size:clamp(38px,4.6vw,58px);line-height:1;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-.02em;
+}
+.stat .lab{font-size:14px;color:var(--ink-dim);margin-top:10px;max-width:200px}
+.stats-caption{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);margin-top:44px;letter-spacing:.04em}
+
+/* features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:58px}
+.feat{
+  padding:30px 28px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--stroke-2);
+  position:relative;overflow:hidden;
+  transition:transform .4s var(--ease),border-color .4s,background .4s;
+}
+.feat::before{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(163,230,53,.07),transparent 60%);
+  pointer-events:none;
+}
+.feat:hover{transform:translateY(-5px);border-color:rgba(163,230,53,.25);background:var(--surface-2)}
+.feat:hover::before{opacity:1}
+.feat .icon{
+  width:46px;height:46px;border-radius:13px;margin-bottom:20px;
+  background:rgba(163,230,53,.08);border:1px solid rgba(163,230,53,.18);
+  display:flex;align-items:center;justify-content:center;
+}
+.feat .icon svg{width:22px;height:22px;stroke:var(--lime);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-.01em;margin-bottom:9px}
+.feat p{font-size:14.5px;color:var(--ink-dim);line-height:1.65}
+.feat .stat-tag{
+  display:inline-block;margin-top:16px;font-family:var(--font-mono);font-size:11px;font-weight:500;
+  color:var(--green);background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.16);
+  padding:5px 12px;border-radius:100px;letter-spacing:.04em;
+}
+
+/* product showcase */
+.show-tabs{display:flex;gap:10px;margin:48px 0 26px;flex-wrap:wrap}
+.show-tab{
+  font-family:var(--font-mono);font-size:12.5px;font-weight:500;letter-spacing:.04em;
+  padding:10px 20px;border-radius:100px;border:1px solid var(--stroke-2);
+  background:transparent;color:var(--ink-dim);
+  transition:color .3s,border-color .3s,background .3s;
+}
+.show-tab:hover{color:var(--lime);border-color:rgba(163,230,53,.3)}
+.show-tab.active{color:#04150a;background:var(--grad);border-color:transparent;font-weight:700}
+.browser{
+  border-radius:16px;overflow:hidden;position:relative;
+  border:1px solid rgba(163,230,53,.16);background:#0b0f0d;
+  box-shadow:0 40px 100px -30px rgba(0,0,0,.8),0 0 60px -20px rgba(74,222,128,.15);
+}
+.browser-bar{
+  display:flex;align-items:center;gap:14px;padding:12px 18px;
+  background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);
+}
+.browser-bar .dots{display:flex;gap:7px}
+.browser-bar .dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.1)}
+.browser-bar .dots i:first-child{background:rgba(248,113,113,.5)}
+.browser-bar .dots i:nth-child(2){background:rgba(251,191,36,.5)}
+.browser-bar .dots i:last-child{background:rgba(74,222,128,.5)}
+.browser-bar .url{
+  flex:1;max-width:340px;font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);
+  background:rgba(255,255,255,.04);border-radius:8px;padding:6px 14px;text-align:center;
+}
+.show-pane{display:none}
+.show-pane.active{display:block;animation:paneIn .6s var(--ease)}
+@keyframes paneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.show-pane img{width:100%;height:auto;display:block}
+.show-missing{
+  padding:90px 30px;text-align:center;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-faint);
+  display:none;line-height:2;
+}
+.show-cap{font-size:14px;color:var(--ink-dim);margin-top:20px;max-width:640px}
+.show-cap b{color:var(--ink);font-weight:600}
+
+/* how it works */
+.flow{margin-top:64px;position:relative}
+.flow-line{
+  position:absolute;top:31px;left:6%;right:6%;height:2px;z-index:0;
+  background:linear-gradient(90deg,transparent,rgba(163,230,53,.22) 12%,rgba(163,230,53,.22) 88%,transparent);
+}
+.flow-line i{
+  position:absolute;top:-2px;width:36%;height:6px;border-radius:100px;filter:blur(3px);
+  background:linear-gradient(90deg,transparent,var(--lime),transparent);
+  animation:beam 4.5s linear infinite;opacity:.75;
+}
+@keyframes beam{0%{left:-36%}100%{left:100%}}
+.flow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative;z-index:1}
+.step{text-align:center;padding:0 6px}
+.step .node{
+  width:62px;height:62px;margin:0 auto 18px;border-radius:50%;
+  background:var(--bg-2);border:1px solid rgba(163,230,53,.28);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-weight:700;font-size:15px;color:var(--lime);
+  box-shadow:0 0 0 6px var(--bg),0 0 24px -4px rgba(163,230,53,.25);
+}
+.step h4{font-family:var(--font-display);font-weight:700;font-size:16.5px;margin-bottom:7px}
+.step p{font-size:13px;color:var(--ink-dim);line-height:1.55}
+
+/* before / after */
+.ba{background:var(--bg-2);border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
+.ba-col{padding:34px 32px;border-radius:var(--radius)}
+.ba-before{background:rgba(248,113,113,.03);border:1px solid rgba(248,113,113,.12)}
+.ba-after{background:rgba(74,222,128,.04);border:1px solid rgba(74,222,128,.2);position:relative;overflow:hidden}
+.ba-after::after{
+  content:"";position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(163,230,53,.1),transparent 65%);pointer-events:none;
+}
+.ba-col .ba-tag{
+  font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  display:inline-block;padding:6px 14px;border-radius:100px;margin-bottom:26px;
+}
+.ba-before .ba-tag{color:var(--red);background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.2)}
+.ba-after .ba-tag{color:#04150a;background:var(--grad)}
+.ba-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.ba-row:last-child{border-bottom:none}
+.ba-row .m{font-size:14.5px;color:var(--ink-dim)}
+.ba-row .v{font-family:var(--font-mono);font-weight:700;font-size:15.5px;white-space:nowrap}
+.ba-before .v{color:#d3a4a4}
+.ba-after .v{color:var(--green)}
+
+/* final CTA */
+.cta{padding:150px 0;text-align:center;position:relative;overflow:hidden}
+.cta .glow-center{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:820px;height:520px;border-radius:50%;filter:blur(100px);pointer-events:none;
+  background:radial-gradient(ellipse,rgba(74,222,128,.12),transparent 65%);
+}
+.cta h2{margin:0 auto 18px;max-width:760px;font-size:clamp(36px,5vw,62px)}
+.cta .sec-sub{margin:0 auto 44px;max-width:520px}
+.cta .waitlist{margin:0 auto}
+.cta .wl-form{max-width:520px;margin:0 auto}
+.cta .wl-success{max-width:420px;margin:0 auto}
+
+/* footer */
+footer{border-top:1px solid var(--stroke);padding:40px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot img{height:24px;width:auto;filter:brightness(1.75)}
+.foot p{font-size:13.5px;color:var(--ink-faint)}
+.foot .mono{font-family:var(--font-mono);font-size:12px}
+
+/* reveal animations */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}.reveal-d3{transition-delay:.24s}
+.reveal-d4{transition-delay:.32s}.reveal-d5{transition-delay:.4s}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:64px}
+  .mock{transform:none}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:36px 20px}
+  .flow-grid{grid-template-columns:1fr;gap:30px;max-width:380px;margin:0 auto}
+  .flow-line{display:none}
+  .step{display:grid;grid-template-columns:62px 1fr;gap:18px;text-align:left;align-items:start}
+  .step .node{margin:0}
+  .ba-grid{grid-template-columns:1fr}
+  .nav-links a:not(.btn){display:none}
+}
+@media(max-width:560px){
+  .hero{padding-top:136px}
+  .feat-grid{grid-template-columns:1fr}
+  .wl-form{flex-direction:column}
+  .wl-form .btn{width:100%}
+  .mock-body{flex-direction:column}
+  .chip-1{top:-20px;right:-4px}
+  .chip-2{bottom:-18px;left:-6px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><img src="upxl_logo.png" alt="UPXL"></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#product">In action</a>
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#waitlist" class="btn btn-sm">Join waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="grid-lines"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="badge reveal"><span class="dot"></span>Closed beta &mdash; launching soon</span>
+        <h1 class="reveal reveal-d1">The Upwork <span class="grad">Operating System</span></h1>
+        <p class="sub reveal reveal-d2">Stop guessing. UPXL replaces the spreadsheets, ChatGPT tabs and gut feel with one intelligent system &mdash; <strong>vet every client, write proposals in your voice, and track every deal to Won.</strong></p>
+        <div class="waitlist reveal reveal-d3" id="waitlist-hero">
+          <!-- To store signups: create a free form at formspree.io, then set action="https://formspree.io/f/YOUR_ID" and remove data-demo -->
+          <form class="wl-form" data-demo method="POST" novalidate>
+            <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
+            <button type="submit" class="btn">Get early access</button>
+          </form>
+          <div class="wl-success" role="status">
+            <span class="check"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>
+            You&rsquo;re on the list. Watch your inbox.
+          </div>
+          <p class="wl-note"><b>6 months free</b> at launch for waitlist members &middot; No spam, ever</p>
+        </div>
+      </div>
+      <div class="mock-scene reveal reveal-d3">
+        <div class="mock" id="mock">
+          <div class="chip card chip-1"><span class="cl">Proposal quality</span><span class="cv">92 / 100</span></div>
+          <div class="card mock-main">
+            <div class="mock-head">
+              <span class="mock-title">UPXL Job Review &middot; Live</span>
+              <span class="tag-go">STRONG MATCH</span>
+            </div>
+            <div class="mock-match">
+              <div class="gauge-wrap">
+                <svg width="150" height="90" viewBox="0 0 140 84">
+                  <defs>
+                    <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#16a34a"/>
+                      <stop offset="100%" stop-color="#a3e635"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="gauge-bg" d="M14 76 A56 56 0 0 1 126 76"/>
+                  <path class="gauge-val" id="gauge" d="M14 76 A56 56 0 0 1 126 76"/>
+                </svg>
+                <div class="gauge-num"><span id="gaugeNum">0</span>%</div>
+              </div>
+              <div class="gauge-cap">Strong match. High potential for response.</div>
+              <div class="match-stats">
+                <div class="mrow"><span class="k">Matching skills</span><span class="v">6</span></div>
+                <div class="mrow"><span class="k">Missing skills</span><span class="v">2</span></div>
+                <div class="mrow"><span class="k">Relevant portfolios</span><span class="v">2</span></div>
+              </div>
+            </div>
+            <div class="mock-duo">
+              <div class="mini">
+                <div class="mini-t">Skill match</div>
+                <svg width="100%" viewBox="0 0 150 130" aria-hidden="true">
+                  <g class="radar-grid">
+                    <polygon points="75,17 116.6,41 116.6,89 75,113 33.4,89 33.4,41"/>
+                    <polygon points="75,33 102.7,49 102.7,81 75,97 47.3,81 47.3,49"/>
+                    <polygon points="75,49 88.9,57 88.9,73 75,81 61.1,73 61.1,57"/>
+                    <path d="M75 65L75 17M75 65L116.6 41M75 65L116.6 89M75 65L75 113M75 65L33.4 89M75 65L33.4 41"/>
+                  </g>
+                  <polygon class="radar-data" points="75,35 113.1,43 104.4,82 75,105 55.9,76 50.8,51"/>
+                  <text class="radar-lab" x="75" y="11" text-anchor="middle">Front-end</text>
+                  <text class="radar-lab" x="121" y="38" text-anchor="start">Full stack</text>
+                  <text class="radar-lab" x="121" y="96" text-anchor="start">Java</text>
+                  <text class="radar-lab" x="75" y="124" text-anchor="middle">Framework</text>
+                  <text class="radar-lab" x="29" y="96" text-anchor="end">ML</text>
+                  <text class="radar-lab" x="29" y="38" text-anchor="end">Python</text>
+                </svg>
+              </div>
+              <div class="mini">
+                <div class="mini-t">Opportunity score</div>
+                <div class="opp">
+                  <div class="opp-row"><div class="t"><span>Budget alignment</span><b>HIGH</b></div><div class="opp-bar"><i data-w="88%"></i></div></div>
+                  <div class="opp-row"><div class="t"><span>Competition level</span><b>MEDIUM</b></div><div class="opp-bar"><i data-w="54%"></i></div></div>
+                  <div class="opp-row"><div class="t"><span>Client history</span><b>STRONG</b></div><div class="opp-bar"><i data-w="84%"></i></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-bar">
+              <div class="row"><span>AI proposal &mdash; your voice</span><b>generated in 12s</b></div>
+              <div class="qbar"><i id="qbarFill"></i></div>
+            </div>
+          </div>
+          <div class="chip card chip-2"><span class="cl">Pipeline</span><span class="cv">APPLIED → INTERVIEWING</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num"><span data-count="8">0</span>%</div><div class="lab">average win rate on Upwork &mdash; 11 of 12 proposals lose</div></div>
+      <div class="stat reveal reveal-d1"><div class="num"><span data-count="12">0</span>:1</div><div class="lab">proposals submitted for every contract won</div></div>
+      <div class="stat reveal reveal-d2"><div class="num">$0.<span data-count="90">00</span></div><div class="lab">burned in connects on every single proposal</div></div>
+      <div class="stat reveal reveal-d3"><div class="num">+<span data-count="35">0</span>%</div><div class="lab">reply lift when a work sample is included &mdash; most forget it</div></div>
+    </div>
+    <p class="stats-caption reveal reveal-d4">// Upwork platform averages, 2026. UPXL exists because the odds are rigged against freelancers without a system.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <p class="kicker reveal">The system</p>
+    <h2 class="reveal reveal-d1">Every tool a serious freelancer needs. One intelligent loop.</h2>
+    <p class="sec-sub reveal reveal-d2">Nine modules that feed each other data &mdash; every contract you win makes UPXL smarter about what wins for <em>you</em>.</p>
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6M11 8v6"/></svg></div>
+        <h3>Smart Job Feed</h3>
+        <p>AI scans the full Upwork feed and surfaces only jobs matching your niche, rate, and client quality bar. Fresh posts flagged within 60 minutes &mdash; before the competition pool grows.</p>
+        <span class="stat-tag">+5&ndash;10 pts win rate from early bids</span>
+      </div>
+      <div class="feat reveal reveal-d1">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg></div>
+        <h3>Client Vetting Score</h3>
+        <p>Instant GO / REVIEW / SKIP verdict on any client &mdash; payment status, hire rate, spend history, and competition &mdash; before you burn a single connect.</p>
+        <span class="stat-tag">30&ndash;40 bad clients skipped / month</span>
+      </div>
+      <div class="feat reveal reveal-d2">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <h3>AI Proposal Writer</h3>
+        <p>RAG engine trained on your own winning proposals. Drafts in your vocabulary, your structure, your voice &mdash; quality-scored and work-sample included, every time.</p>
+        <span class="stat-tag">45 min &rarr; 5 min per proposal</span>
+      </div>
+      <div class="feat reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg></div>
+        <h3>CRM Pipeline</h3>
+        <p>A Kanban pipeline built for Upwork, not adapted to it. Every bid tracked from Prospecting to Won &mdash; with follow-up reminders, so no deal ever slips through your inbox.</p>
+        <span class="stat-tag">Auto-synced, even mobile applies</span>
+      </div>
+      <div class="feat reveal reveal-d1">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-8.5 8.3 8.5 8.5 0 01-3.8-.9L3 21l2.1-5.7a8.3 8.3 0 01-.9-3.8 8.38 8.38 0 018.3-8.5 8.5 8.5 0 018.5 8.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></div>
+        <h3>Chat Assist</h3>
+        <p>Client finally replies two weeks later? Your original bid, proposal, and job context surface instantly &mdash; with AI reply drafts matched to their intent.</p>
+        <span class="stat-tag">15 min scramble &rarr; 60 seconds</span>
+      </div>
+      <div class="feat reveal reveal-d2">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3.5 3.5L20 7"/><circle cx="20" cy="7" r="1.4"/></svg></div>
+        <h3>Analytics Dashboard</h3>
+        <p>Win rate by niche, earnings per connect, JSS trajectory, funnel bottlenecks. Six months of activity turned into one answer: where to focus next.</p>
+        <span class="stat-tag">Know your winning niche in 90 days</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT SHOWCASE -->
+<section id="product">
+  <div class="wrap">
+    <p class="kicker reveal">In action</p>
+    <h2 class="reveal reveal-d1">This isn&rsquo;t a concept. It&rsquo;s running inside Upwork today.</h2>
+    <p class="sec-sub reveal reveal-d2">Real screenshots from the closed beta &mdash; the extension overlays live scores, analytics and reply suggestions directly on Upwork.</p>
+    <div class="show-tabs reveal reveal-d3" role="tablist">
+      <button class="show-tab active" data-pane="pane-review" role="tab">Job Review</button>
+      <button class="show-tab" data-pane="pane-analytics" role="tab">Analytics</button>
+      <button class="show-tab" data-pane="pane-chat" role="tab">Chat Assist</button>
+    </div>
+    <div class="browser reveal reveal-d4">
+      <div class="browser-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url">upwork.com &middot; UPXL extension active</span>
+      </div>
+      <div class="show-pane active" id="pane-review">
+        <img src="shot-job-review.png" alt="UPXL job review overlay on an Upwork job post — profile match analysis, skill match and opportunity score" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="show-missing">// Save your screenshot as&nbsp;<b>shot-job-review.png</b>&nbsp;in this folder</div>
+      </div>
+      <div class="show-pane" id="pane-analytics">
+        <img src="shot-analytics.png" alt="UPXL analytics sidebar on Upwork — proposals sent, client replies, jobs won, response rate and actionable insights" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="show-missing">// Save your screenshot as&nbsp;<b>shot-analytics.png</b>&nbsp;in this folder</div>
+      </div>
+      <div class="show-pane" id="pane-chat">
+        <img src="shot-chat-assist.png" alt="UPXL Chat Assist inside Upwork messages — AI reply suggestion with negotiation strategy" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="show-missing">// Save your screenshot as&nbsp;<b>shot-chat-assist.png</b>&nbsp;in this folder</div>
+      </div>
+    </div>
+    <p class="show-cap reveal">From <b>84% match analysis</b> before you bid, to <b>AI reply strategy</b> when the client responds &mdash; UPXL lives where you work.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <p class="kicker reveal">The loop</p>
+    <h2 class="reveal reveal-d1">From job post to paid contract &mdash; systemized.</h2>
+    <div class="flow">
+      <div class="flow-line"><i></i></div>
+      <div class="flow-grid">
+        <div class="step reveal"><div class="node">01</div><div><h4>Surface</h4><p>Smart Feed finds high-signal jobs in your niche the hour they post.</p></div></div>
+        <div class="step reveal reveal-d1"><div class="node">02</div><div><h4>Vet</h4><p>Client scored in 3 seconds. GO means bid. SKIP means keep your connects.</p></div></div>
+        <div class="step reveal reveal-d2"><div class="node">03</div><div><h4>Propose</h4><p>AI drafts in your voice, quality-checked, work sample attached.</p></div></div>
+        <div class="step reveal reveal-d3"><div class="node">04</div><div><h4>Track</h4><p>Every deal auto-clipped to your pipeline. Chat Assist converts replies to interviews.</p></div></div>
+        <div class="step reveal reveal-d4"><div class="node">05</div><div><h4>Learn</h4><p>Analytics feed wins back into the system. UPXL learns what wins for you.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="ba" id="results">
+  <div class="wrap">
+    <p class="kicker reveal">The outcome</p>
+    <h2 class="reveal reveal-d1">The same skills. A completely different business.</h2>
+    <div class="ba-grid">
+      <div class="ba-col ba-before reveal reveal-d2">
+        <span class="ba-tag">Without a system</span>
+        <div class="ba-row"><span class="m">Win rate</span><span class="v">8%</span></div>
+        <div class="ba-row"><span class="m">Earnings per $1 of connects</span><span class="v">~$20</span></div>
+        <div class="ba-row"><span class="m">Bad clients filtered out</span><span class="v">0</span></div>
+        <div class="ba-row"><span class="m">Proposals with a work sample</span><span class="v">~40%</span></div>
+        <div class="ba-row"><span class="m">Time on ops every month</span><span class="v">8&ndash;12 hrs</span></div>
+        <div class="ba-row"><span class="m">6-month earnings trend</span><span class="v">Flat</span></div>
+      </div>
+      <div class="ba-col ba-after reveal reveal-d3">
+        <span class="ba-tag">With UPXL</span>
+        <div class="ba-row"><span class="m">Win rate</span><span class="v">14&ndash;18%</span></div>
+        <div class="ba-row"><span class="m">Earnings per $1 of connects</span><span class="v">$60&ndash;$80</span></div>
+        <div class="ba-row"><span class="m">Bad clients filtered out</span><span class="v">25&ndash;40 / mo</span></div>
+        <div class="ba-row"><span class="m">Proposals with a work sample</span><span class="v">100%</span></div>
+        <div class="ba-row"><span class="m">Time on ops every month</span><span class="v">Reclaimed</span></div>
+        <div class="ba-row"><span class="m">6-month earnings trend</span><span class="v">+30&ndash;60%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta" id="waitlist">
+  <div class="glow-center"></div>
+  <div class="wrap">
+    <p class="kicker reveal" style="justify-content:center">Closed beta</p>
+    <h2 class="reveal reveal-d1">Make Upwork <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">winnable.</span></h2>
+    <p class="sec-sub reveal reveal-d2">Join the waitlist and get <strong style="color:var(--ink)">6 months free</strong> when UPXL launches. Built by freelancers, for freelancers.</p>
+    <div class="waitlist reveal reveal-d3" id="waitlist-cta">
+      <form class="wl-form" data-demo method="POST" novalidate>
+        <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
+        <button type="submit" class="btn">Join the waitlist</button>
+      </form>
+      <div class="wl-success" role="status">
+        <span class="check"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>
+        You&rsquo;re on the list. Watch your inbox.
+      </div>
+      <p class="wl-note"><b>6 months free</b> at launch &middot; No spam, ever</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot">
+    <img src="upxl_logo.png" alt="UPXL">
+    <p>Built by freelancers, for freelancers.</p>
+    <p class="mono">&copy; 2026 UPXL &middot; upxl.io</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nav scroll state */
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* scroll reveals */
+  var revealed = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    revealed.forEach(function(el){ el.classList.add('visible'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+    revealed.forEach(function(el){ io.observe(el); });
+  }
+
+  /* animated counters */
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var pad = el.textContent.length;
+    if (reduced){ el.textContent = String(target).padStart(pad,'0'); return; }
+    var dur = 1600, t0 = null;
+    function tick(t){
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * eased)).padStart(pad,'0');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window && !reduced){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); }
+      });
+    }, {threshold:.6});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  /* hero mockup: match gauge + radar + opportunity bars + quality bar */
+  var gauge = document.getElementById('gauge');
+  var gaugeNum = document.getElementById('gaugeNum');
+  var qbar = document.getElementById('qbarFill');
+  var mockEl = document.getElementById('mock');
+  var SCORE = 84, ARC = 176;
+  function fireMock(){
+    if (gauge) gauge.style.strokeDashoffset = (ARC * (1 - SCORE/100)).toFixed(1);
+    if (qbar) qbar.style.width = '92%';
+    if (mockEl) mockEl.classList.add('fired'); /* radar sweep-in */
+    document.querySelectorAll('.opp-bar i').forEach(function(bar){
+      bar.style.width = bar.getAttribute('data-w');
+    });
+    if (gaugeNum){
+      if (reduced){ gaugeNum.textContent = SCORE; return; }
+      var t0 = null, dur = 1600;
+      (function tick(t){
+        if (!t0) t0 = t || performance.now();
+        var p = Math.min(((t || performance.now()) - t0) / dur, 1);
+        gaugeNum.textContent = Math.round(SCORE * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    }
+  }
+  setTimeout(fireMock, reduced ? 0 : 600);
+
+  /* product showcase tabs */
+  var tabs = document.querySelectorAll('.show-tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      document.querySelectorAll('.show-pane').forEach(function(p){ p.classList.remove('active'); });
+      tab.classList.add('active');
+      var pane = document.getElementById(tab.getAttribute('data-pane'));
+      if (pane) pane.classList.add('active');
+    });
+  });
+
+  var mock = document.getElementById('mock');
+  var scene = document.querySelector('.mock-scene');
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+  if (mock && scene && finePointer && !reduced){
+    scene.addEventListener('mousemove', function(e){
+      var r = scene.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5;
+      var y = (e.clientY - r.top) / r.height - .5;
+      mock.style.transform = 'rotateX(' + (4 - y*7).toFixed(2) + 'deg) rotateY(' + (-7 + x*9).toFixed(2) + 'deg)';
+    });
+    scene.addEventListener('mouseleave', function(){
+      mock.style.transform = 'rotateX(4deg) rotateY(-7deg)';
+    });
+  }
+
+  /* feature card cursor glow */
+  document.querySelectorAll('.feat').forEach(function(card){
+    card.addEventListener('mousemove', function(e){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* waitlist forms
+     ──────────────────────────────────────────────────────────
+     TO GO LIVE: create a free form at https://formspree.io,
+     then on each <form class="wl-form">:
+       1. set  action="https://formspree.io/f/YOUR_ID"
+       2. remove the  data-demo  attribute
+     Submissions will then arrive in your Formspree inbox.
+     ────────────────────────────────────────────────────────── */
+  document.querySelectorAll('.wl-form').forEach(function(form){
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var input = form.querySelector('input[type="email"]');
+      var email = (input.value || '').trim();
+      var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!valid){
+        form.classList.remove('shake');
+        void form.offsetWidth; /* restart animation */
+        form.classList.add('shake');
+        input.focus();
+        return;
+      }
+      var finish = function(){
+        form.style.display = 'none';
+        var ok = form.parentElement.querySelector('.wl-success');
+        if (ok) ok.classList.add('show');
+      };
+      if (form.hasAttribute('data-demo')){
+        finish(); /* front-end only for now */
+      } else {
+        var btn = form.querySelector('.btn');
+        btn.disabled = true; btn.textContent = 'Joining…';
+        fetch(form.action, {
+          method:'POST',
+          headers:{'Accept':'application/json'},
+          body:new FormData(form)
+        }).then(function(r){
+          if (r.ok) finish();
+          else { btn.disabled = false; btn.textContent = 'Try again'; }
+        }).catch(function(){
+          btn.disabled = false; btn.textContent = 'Try again';
+        });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

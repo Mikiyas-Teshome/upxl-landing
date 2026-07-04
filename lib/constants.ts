@@ -124,6 +124,5 @@ export const HOW_IT_WORKS = [
 ] as const;
 
 export const WAITLIST = {
-  count: 127,
-  betaOffer: "First 500 signups get 6 months free when we launch.",
+  betaOffer: "First 500 waitlist members get 6 months free when we launch.",
 } as const;

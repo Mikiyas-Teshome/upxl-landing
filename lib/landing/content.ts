@@ -5,7 +5,7 @@ export const HERO_BADGES = [
 ] as const;
 
 export const PAIN_POINTS = [
-  "Wasting $0.90+ per proposal on clients who never hire anyone",
+  "Wasting $2.25+ per proposal on clients who never hire anyone",
   "No way to know if a client is worth bidding on before you apply",
   "Writing proposals from scratch every time, hoping something lands",
   "Losing track of active deals, interviews, and follow-ups in your inbox",

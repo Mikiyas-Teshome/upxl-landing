@@ -188,12 +188,12 @@ The algorithm penalizes incomplete profiles regardless of skill quality. Every m
 | Total connects available | 3,200 |
 | Cost per connect | $0.15 |
 | Total connect value | $480 |
-| Standard proposal cost | 6 connects = $0.90 |
+| Standard proposal cost | 6 connects = $2.25 |
 | Maximum standard proposals possible | ~533 |
 | Boosted proposal cost (moderate) | 15–20 connects = $2.25–$3.00 |
 | Boosted proposal cost (maximum) | 40 connects = $6.00 |
 
-With 3,200 connects and a 30-day timeline, you have the budget for ~533 standard proposals or a strategic mix of standard and boosted. The key is treating every 6 connects as $0.90 of ad spend that needs to generate a return.
+With 3,200 connects and a 30-day timeline, you have the budget for ~533 standard proposals or a strategic mix of standard and boosted. The key is treating every 6 connects as $2.25 of ad spend that needs to generate a return.
 
 ### 4.2 Client Vetting Before Spending a Single Connect
 

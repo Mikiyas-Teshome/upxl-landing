@@ -1,0 +1,22 @@
+{
+  "name": "UPXL — Upwork Chrome Extension",
+  "short_name": "UPXL",
+  "description": "Upwork Chrome extension for client vetting, AI proposals, CRM, and analytics.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050807",
+  "theme_color": "#4ade80",
+  "lang": "en-US",
+  "icons": [
+    {
+      "src": "/favicon/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

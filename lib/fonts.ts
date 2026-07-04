@@ -1,31 +1,24 @@
-import { Inter, JetBrains_Mono, Outfit, Syne } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 
-export const inter = Inter({
+export const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-export const syne = Syne({
+export const instrument = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-export const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-outfit",
+  weight: ["400", "500", "600"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
 export const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "700"],
   variable: "--font-jetbrains",
   display: "swap",
 });
 
-export const fontVariables = `${inter.variable} ${syne.variable} ${outfit.variable} ${jetbrainsMono.variable}`;
+export const fontVariables = `${bricolage.variable} ${instrument.variable} ${jetbrainsMono.variable}`;

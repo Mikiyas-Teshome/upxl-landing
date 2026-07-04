@@ -1,72 +1,66 @@
 ---
-description: Next.js 16 and React patterns for the UPXL landing page
+description: Next.js 16, React 19, and backend patterns for UPXL
 globs: "**/*.{tsx,ts}"
 alwaysApply: false
 ---
 
 # Next.js 16 + React Standards
 
-## Stack
-
-- Next.js 16 App Router (`app/` directory)
-- React 19 functional components + TypeScript
-- Framer Motion for animations (prefer over CSS keyframes for complex motion)
-- Tailwind CSS 4 for styling
-
-## File Structure
+## File Structure (current)
 
 ```
 app/
-  layout.tsx          # fonts, metadata, global providers
-  page.tsx            # landing page composition
-  globals.css         # CSS variables + Tailwind imports
+  page.tsx                    # Fable landing
+  layout.tsx                  # ThemeProvider, fonts, fable.css
+  presentation/page.tsx       # legacy deck
+  internal/                   # admin dashboard + login
+  api/waitlist/               # public signup + profile PATCH
+  api/internal/export/        # CSV export (auth)
+  api/auth/[...nextauth]/     # NextAuth handlers
 components/
-  landing/            # section components (Hero, Features, etc.)
-  ui/                 # reusable primitives (Button, Badge, etc.)
-  motion/             # shared Framer Motion wrappers
+  fable/                      # canonical landing sections
+  waitlist/                   # WaitlistProvider, WaitlistModal
+  internal/                   # admin UI
+  providers/                  # ThemeProvider, MotionProvider
+styles/
+  fable.css                   # landing theme tokens
+  internal.css                # admin shell (--internal-* vars)
 lib/
-  constants.ts        # stats, feature data, vetting copy
-hooks/
-  useScrollProgress.ts
-  useReducedMotion.ts
+  fable/content.ts            # copy, stats, features
+  internal/queries.ts         # dashboard stats + filtered signups
+  waitlist/schemas.ts         # Zod validation
+prisma/                       # AdminUser, WaitlistSignup
+proxy.ts                      # protects /internal/* (not /api)
 ```
 
 ## Component Rules
 
-- One section = one component in `components/landing/`
-- Extract repeated UI to `components/ui/`
-- Use `"use client"` only when hooks, motion, or browser APIs are needed
-- Prefer Server Components for static sections; wrap animated islands in client components
-- Colocate section-specific types with the component
+- New landing sections → `components/fable/Fable*.tsx`, wire in `FableLandingPage.tsx`
+- `"use client"` only for hooks, motion, forms, theme, waitlist modal
+- Prefer Server Components for `/internal` dashboard data fetching
+- Copy lives in `lib/fable/content.ts` — not inline in components
 
-## Framer Motion Patterns
+## Waitlist Flow
 
-```tsx
-// Scroll reveal — respect reduced motion
-const prefersReduced = useReducedMotion();
-<motion.div
-  initial={prefersReduced ? false : { opacity: 0, y: 28 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true, margin: "-10%" }}
-  transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
-/>
-```
+1. Email → `POST /api/waitlist` (honeypot, rate limit, Zod)
+2. Profile modal → `PATCH /api/waitlist/profile` (profileToken)
+3. Nav CTA → `openWaitlist("nav")` via `WaitlistProvider`
 
-- Hero terminal: `AnimatePresence` + staggered children or custom typewriter hook
-- Stats: `useInView` + spring counter animation
-- Cards: subtle 3D tilt via `useMotionValue` + `useTransform` (not raw DOM listeners)
-- Marquee testimonials: CSS animation fallback; pause on hover
+## Admin
 
-## Performance
+- Auth: NextAuth credentials, seeded `AdminUser`
+- Dashboard: server-side Prisma in `lib/internal/queries.ts`
+- Export: `GET /api/internal/export` respects URL filters, no pagination
+- DB scripts use `dotenv -e .env.local`; config in `prisma.config.ts`
 
-- `next/font` for Syne, Outfit, JetBrains Mono — no Google Fonts link tags
-- Lazy-load below-fold heavy animations
-- `loading="lazy"` on decorative images; prefer CSS/SVG over raster
-- No custom cursor on mobile — detect `pointer: fine` media query
+## Motion
+
+- Fable: `Reveal.tsx` + Framer Motion, respect `prefers-reduced-motion`
+- Build runs `showcase:sync` + `prisma generate` before `next build`
 
 ## Accessibility
 
-- Custom cursor is desktop-only enhancement; never hide system cursor on touch
-- All motion respects `prefers-reduced-motion`
-- Semantic landmarks: `<nav>`, `<main>`, `<section>`, `<footer>`
-- Waitlist forms: proper labels, focus rings, success announcements via `aria-live`
+- Semantic landmarks: `<nav>`, `<main>`, `<footer>`
+- Modals: `role="dialog"`, `aria-modal`, Esc to close
+- Waitlist success: `role="status"`
+- `useSearchParams` in client components → wrap in `Suspense`

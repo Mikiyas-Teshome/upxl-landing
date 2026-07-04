@@ -1,0 +1,61 @@
+---
+description: Fable landing design system — CSS tokens, components, light/dark theme
+globs: "components/fable/**,styles/fable.css,lib/fable/**"
+alwaysApply: false
+---
+
+# Fable Design System
+
+## Source of Truth
+
+- Styles: [`styles/fable.css`](styles/fable.css) — CSS variables on `:root` / `[data-theme="dark|light"]`
+- Copy/data: [`lib/fable/content.ts`](lib/fable/content.ts)
+- Components: [`components/fable/`](components/fable/) — prefix `Fable*`
+- HTML reference: `docs/index.html`
+
+**Do not** use `lib/design-system/` or Tailwind presets for new Fable sections.
+
+## Theme
+
+- `ThemeProvider` sets `data-theme` on `<html>` (shared with admin)
+- Dark default; light via `ThemeToggle` in nav
+- All colors via CSS vars: `--bg`, `--ink`, `--green`, `--lime`, `--stroke-2`, `--input-bg`, etc.
+- Native `<select>`: set `color-scheme` on container; wrap in `.fable-modal-select` with `appearance: none` + custom chevron
+
+## Typography
+
+| Role | Font variable | Usage |
+|------|---------------|-------|
+| Display | `--font-bricolage` | Headlines, stat values |
+| Body | `--font-instrument` | Paragraphs, inputs |
+| Labels | `--font-jetbrains` | Kickers, badges, mono UI |
+
+Class patterns: `.fable-kicker`, `.fable-hero-title`, `.fable-section-title`, `.fable-btn`
+
+## Component Patterns
+
+```tsx
+// Section reveal
+import { Reveal } from "@/components/fable/Reveal";
+
+// Waitlist — always inside WaitlistProvider
+import { WaitlistForm } from "@/components/fable/WaitlistForm";
+import { useWaitlist } from "@/components/waitlist/WaitlistProvider";
+// source: "hero" | "cta" | "nav"
+```
+
+- Page shell: `.fable-page` + `.fable-noise`
+- Glass cards: gradient `--card-bg-from/to`, `--stroke-2`, `--card-shadow`
+- CTAs: `.fable-btn` (green gradient pill)
+- Showcase: `SHOWCASE_FEATURES` from generated file; carousels in `ShowcaseCarousel.tsx`
+
+## Showcase Images
+
+Add PNGs under `public/images/showcase/<folder>/`, update `scripts/sync-showcase.mjs` metadata, run `npm run showcase:sync`.
+
+## Do Not
+
+- Add public waitlist count to landing UI
+- Hardcode colors — use theme CSS variables
+- Skip honeypot (`website` field) on waitlist POST
+- Use Inter/Outfit/Syne or `#15803D` locked primary from old v2 system

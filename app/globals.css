@@ -23,9 +23,9 @@
   --color-hero-muted: #a3a3a3;
   --color-star: #f5c542;
 
-  --font-display: var(--font-syne), ui-sans-serif, sans-serif;
-  --font-hero: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-outfit), ui-sans-serif, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, sans-serif;
+  --font-hero: var(--font-bricolage), ui-sans-serif, sans-serif;
+  --font-body: var(--font-instrument), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --animate-drift-1: drift-1 18s ease-in-out infinite;

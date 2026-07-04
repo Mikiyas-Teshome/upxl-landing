@@ -1,0 +1,1 @@
+export { FableLandingPage } from "./FableLandingPage";
