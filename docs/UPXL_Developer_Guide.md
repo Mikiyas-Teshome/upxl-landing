@@ -1708,7 +1708,7 @@ apps/extension/
 ```javascript
 // background/service-worker.js
 
-const API_BASE = 'https://api.upxl.io/api/v1';
+const API_BASE = 'https://api.upxl.pro/api/v1';
 
 chrome.runtime.onInstalled.addListener(() => {
   // Proposals page sync: every 4 hours
@@ -1784,7 +1784,7 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
 
   async function fetchDealByRoomId(roomId, token) {
     const res = await fetch(
-      `https://api.upxl.io/api/v1/crm/deals/by-room/${roomId}`,
+      `https://api.upxl.pro/api/v1/crm/deals/by-room/${roomId}`,
       { headers: { 'x-extension-token': token } }
     );
     if (!res.ok) return null;
@@ -1846,7 +1846,7 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
   }
 
   // POST to API
-  await fetch('https://api.upxl.io/api/v1/sync/proposals-page', {
+  await fetch('https://api.upxl.pro/api/v1/sync/proposals-page', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -2108,7 +2108,7 @@ STRIPE_PRICE_SCALE="price_..."
 
 # Resend (email)
 RESEND_API_KEY="re_..."
-RESEND_FROM_EMAIL="noreply@upxl.io"
+RESEND_FROM_EMAIL="noreply@upxl.pro"
 
 # App
 APP_URL="http://localhost:3000"
@@ -2278,7 +2278,7 @@ DATABASE_URL="postgresql://user:pass@host:6543/upxl?pgbouncer=true&connection_li
 - [ ] Qdrant collections initialized in production cluster
 - [ ] Redis connection verified (Upstash URL)
 - [ ] Database migrations applied: `prisma migrate deploy`
-- [ ] CORS configured in NestJS to allow `https://upxl.io` and extension origin
+- [ ] CORS configured in NestJS to allow `https://upxl.pro` and extension origin
 - [ ] Sentry DSNs set for both `apps/web` and `apps/api`
 - [ ] BullMQ workers running (separate process or same NestJS process)
 - [ ] Chrome extension submitted to Web Store with production API URL

@@ -3,12 +3,12 @@ import { NextResponse } from "next/server";
 
 export default auth((req) => {
   const { pathname } = req.nextUrl;
-  const isLoggedIn = !!req.auth;
+  const isLoggedIn = !!req.auth?.user;
 
+  // Always allow the login page — never bounce logged-in users away here.
+  // That redirect caused /internal ↔ /internal/login loops when edge and
+  // server session reads disagreed in production.
   if (pathname.startsWith("/internal/login")) {
-    if (isLoggedIn) {
-      return NextResponse.redirect(new URL("/internal", req.url));
-    }
     return NextResponse.next();
   }
 
@@ -22,5 +22,5 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/internal/:path*"],
+  matcher: ["/internal", "/internal/:path*"],
 };

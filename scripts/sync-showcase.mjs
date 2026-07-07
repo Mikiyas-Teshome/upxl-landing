@@ -13,7 +13,7 @@ const FEATURE_META = [
     id: "showcase-setup",
     label: "Setup",
     tagline: "Install once, train on your voice in minutes",
-    url: "upxl.io · extension onboarding",
+    url: "upxl.pro · extension onboarding",
     alts: {
       "01.png": "UPXL Chrome extension install prompt",
       "02.png": "UPXL profile and niche configuration",
@@ -47,7 +47,7 @@ const FEATURE_META = [
     id: "showcase-crm",
     label: "CRM",
     tagline: "Kanban pipeline built for Upwork deals",
-    url: "upxl.io/pipeline · deal tracking",
+    url: "upxl.pro/pipeline · deal tracking",
     alts: {
       "01.png": "UPXL CRM pipeline board overview",
       "02.png": "UPXL deal card with bid and follow-up context",
@@ -71,7 +71,7 @@ const FEATURE_META = [
     id: "showcase-analytics",
     label: "Analytics",
     tagline: "Win rate, connects ROI and where to focus next",
-    url: "upxl.io/analytics · performance dashboard",
+    url: "upxl.pro/analytics · performance dashboard",
     alts: {
       "01.png": "UPXL analytics dashboard with win rate and funnel insights",
     },

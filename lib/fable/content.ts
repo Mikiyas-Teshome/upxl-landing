@@ -4,7 +4,7 @@ export const SITE = {
   title: "UPXL — Upwork Chrome Extension | AI Proposals, Vetting & CRM",
   description:
     "UPXL is the Upwork OS built for ToS compliance — vet clients, draft AI proposals in your voice, and track every deal. You click Submit on every bid. No auto-bidding. No auto-apply. Join the waitlist.",
-  url: "https://upxl.io",
+  url: "https://upxl.pro",
 } as const;
 
 export const UPWORK_POLICY_URL =

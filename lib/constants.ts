@@ -4,7 +4,7 @@ export const SITE = {
   title: "UPXL — The Upwork Operating System",
   description:
     "Stop guessing. Start winning on Upwork. UPXL vets clients, writes AI proposals, and tracks every deal — automatically.",
-  url: "https://upxl.io",
+  url: "https://upxl.pro",
 } as const;
 
 export const NAV_LINKS = [

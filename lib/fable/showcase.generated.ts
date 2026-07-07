@@ -4,7 +4,7 @@ export const SHOWCASE_FEATURES = [
     "id": "showcase-setup",
     "label": "Setup",
     "tagline": "Install once, train on your voice in minutes",
-    "url": "upxl.io · extension onboarding",
+    "url": "upxl.pro · extension onboarding",
     "slides": [
       {
         "src": "/images/showcase/setting-up/01.png",
@@ -56,7 +56,7 @@ export const SHOWCASE_FEATURES = [
     "id": "showcase-crm",
     "label": "CRM",
     "tagline": "Kanban pipeline built for Upwork deals",
-    "url": "upxl.io/pipeline · deal tracking",
+    "url": "upxl.pro/pipeline · deal tracking",
     "slides": [
       {
         "src": "/images/showcase/crm/01.png",
@@ -96,7 +96,7 @@ export const SHOWCASE_FEATURES = [
     "id": "showcase-analytics",
     "label": "Analytics",
     "tagline": "Win rate, connects ROI and where to focus next",
-    "url": "upxl.io/analytics · performance dashboard",
+    "url": "upxl.pro/analytics · performance dashboard",
     "slides": [
       {
         "src": "/images/showcase/analytics/01.png",

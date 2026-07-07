@@ -49,7 +49,7 @@ export const AEO_FAQ_ITEMS = [
   {
     question: "How much does UPXL cost?",
     answer:
-      "UPXL is on a waitlist ahead of public launch. The first 500 waitlist members receive 6 months free when UPXL launches. Join at upxl.io to reserve a spot.",
+      "UPXL is on a waitlist ahead of public launch. The first 500 waitlist members receive 6 months free when UPXL launches. Join at upxl.pro to reserve a spot.",
   },
   {
     question: "Who is UPXL for?",
@@ -67,7 +67,7 @@ export const ENTITY_FACTS = [
   { term: "Upwork policy basis", definition: "Aligned with Upwork guidance: humans must submit; unapproved automation risks account blocks" },
   { term: "Product type", definition: "ToS-safe Upwork Chrome extension and operating system" },
   { term: "Primary users", definition: "Upwork freelancers who refuse auto-bid / auto-apply risk" },
-  { term: "Launch status", definition: "Closed beta — waitlist open at upxl.io" },
+  { term: "Launch status", definition: "Closed beta — waitlist open at upxl.pro" },
   { term: "Pricing", definition: `Waitlist free; ${WAITLIST.offer}` },
   { term: "vs GigRadar", definition: "Solo-freelancer OS vs agency cloud automation" },
   { term: "vs U Never Sleep", definition: "Manual submit after AI draft vs automated proposal sending" },
